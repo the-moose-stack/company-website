@@ -1,0 +1,75 @@
+---
+import * as Site from "@/config/site";
+
+import SiteFooter from "@/components/site/SiteFooter.astro";
+import SiteHeader from "@/components/site/SiteHeader.astro";
+
+import "@/styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = Site.name,
+  description = Site.description,
+} = Astro.props;
+
+const documentTitle =
+  title === Site.name
+    ? Site.name
+    : `${title} — ${Site.name}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <meta
+      name="description"
+      content={description}
+    />
+
+    <meta
+      name="theme-color"
+      content="#001126"
+    />
+
+    <title>{documentTitle}</title>
+
+    <link
+      rel="canonical"
+      href={new URL(Astro.url.pathname, Site.url)}
+    />
+  </head>
+
+  <body>
+    <a
+      href="#main-content"
+      class="fixed left-4 top-4 z-[100] -translate-y-24 bg-white px-4 py-2 text-brand-950 transition-transform focus:translate-y-0"
+    >
+      Skip to content
+    </a>
+
+    <SiteHeader />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <SiteFooter />
+
+    <script>
+      import * as Navigation from "@/scripts/navigation";
+
+      Navigation.init();
+    </script>
+  </body>
+</html>

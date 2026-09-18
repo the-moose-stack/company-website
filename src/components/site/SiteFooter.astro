@@ -1,0 +1,24 @@
+---
+import * as Site from "@/config/site";
+
+import Container from "@/components/ui/Container.astro";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/10 py-10">
+  <Container
+    class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <p class="text-sm text-white/40">
+      © {year} {Site.name}
+    </p>
+
+    <a
+      href={`mailto:${Site.contact.email}`}
+      class="text-sm text-white/60 transition-colors hover:text-white"
+    >
+      {Site.contact.email}
+    </a>
+  </Container>
+</footer>
