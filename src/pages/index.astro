@@ -1,0 +1,27 @@
+---
+import AffiliatesSection from "@/components/sections/AffiliatesSection.astro";
+import ContactSection from "@/components/sections/ContactSection.astro";
+import EcosystemSection from "@/components/sections/EcosystemSection.astro";
+import HeroSection from "@/components/sections/HeroSection.astro";
+import ServicesSection from "@/components/sections/ServicesSection.astro";
+import StorySection from "@/components/sections/StorySection.astro";
+import TestimonialsSection from "@/components/sections/TestimonialsSection.astro";
+
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout>
+  <HeroSection />
+  <StorySection />
+  <EcosystemSection />
+  <ServicesSection />
+  <AffiliatesSection />
+  <TestimonialsSection />
+  <ContactSection />
+</BaseLayout>
+
+<script>
+  import * as Motion from "@/scripts/motion";
+
+  Motion.init();
+</script>
