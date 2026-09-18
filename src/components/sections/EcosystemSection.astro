@@ -1,0 +1,39 @@
+---
+import Container from "@/components/ui/Container.astro";
+import EcosystemVisual from "@/components/visuals/EcosystemVisual.astro";
+---
+
+<section
+  class="relative min-h-[240svh]"
+  data-motion-scene="ecosystem"
+>
+  <div
+    class="sticky top-0 flex min-h-svh items-center overflow-hidden"
+  >
+    <Container>
+      <div class="mb-10 md:mb-4">
+        <p
+          class="mb-5 text-xs font-medium uppercase tracking-[0.22em] text-brand-300"
+          data-ecosystem-eyebrow
+        >
+          Connected by design
+        </p>
+
+        <h2
+          class="max-w-4xl text-[clamp(3rem,6vw,6.5rem)] font-medium leading-[0.9] tracking-[-0.055em]"
+          data-ecosystem-title
+        >
+          One connected
+          <span class="text-white/30">ecosystem.</span>
+        </h2>
+      </div>
+
+      <div
+        class="mt-4 md:-mt-8"
+        data-ecosystem-stage
+      >
+        <EcosystemVisual />
+      </div>
+    </Container>
+  </div>
+</section>
