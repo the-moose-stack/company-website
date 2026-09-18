@@ -1,0 +1,48 @@
+---
+import Container from "@/components/ui/Container.astro";
+---
+
+<section
+  id="story"
+  class="relative min-h-[260svh]"
+  data-motion-scene="story"
+>
+  <div
+    class="sticky top-0 flex min-h-svh items-center overflow-hidden"
+  >
+    <Container>
+      <div class="max-w-[88rem]">
+        <p
+          class="mb-8 text-xs font-medium uppercase tracking-[0.22em] text-brand-300"
+        >
+          Why we exist
+        </p>
+
+        <div
+          class="space-y-2 text-[clamp(3rem,7.5vw,8rem)] font-medium leading-[0.9] tracking-[-0.06em]"
+        >
+          <p
+            class="text-white/15"
+            data-story-line
+          >
+            The data is already there.
+          </p>
+
+          <p
+            class="text-white/15"
+            data-story-line
+          >
+            The systems are already there.
+          </p>
+
+          <p
+            class="text-white/15"
+            data-story-line
+          >
+            We make them work together.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </div>
+</section>
