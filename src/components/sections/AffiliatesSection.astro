@@ -1,0 +1,107 @@
+---
+import AffiliateNetwork from "@/components/visuals/AffiliateNetwork.astro";
+import Container from "@/components/ui/Container.astro";
+---
+
+<section
+  id="affiliates"
+  class="relative bg-brand-950 text-white"
+  data-motion-scene="affiliates"
+>
+  <Container class="py-28 md:py-40 lg:py-48">
+    <div
+      class="grid gap-20 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12"
+    >
+      <div>
+        <p
+          class="mb-7 text-xs font-medium uppercase tracking-[0.22em] text-brand-300"
+          data-affiliates-eyebrow
+        >
+          For affiliates
+        </p>
+
+        <h2
+          class="max-w-4xl text-[clamp(3.8rem,7vw,8rem)] font-medium leading-[0.86] tracking-[-0.06em]"
+          data-affiliates-title
+        >
+          Built for the
+
+          <span class="block text-white/30">
+            Great Place to Work
+          </span>
+
+          ecosystem.
+        </h2>
+
+        <p
+          class="mt-10 max-w-xl text-base leading-relaxed text-white/50 md:text-lg"
+          data-affiliates-description
+        >
+          Technology for affiliates that need local flexibility without
+          rebuilding the same technical foundations market by market.
+        </p>
+
+        <div
+          class="mt-14 border-t border-white/10"
+          data-affiliates-principles
+        >
+          <div
+            class="grid grid-cols-[2.5rem_1fr] gap-5 border-b border-white/10 py-5"
+            data-affiliate-principle
+          >
+            <span class="text-xs text-brand-300">
+              01
+            </span>
+
+            <p class="text-lg text-white/70">
+              Local requirements.
+            </p>
+          </div>
+
+          <div
+            class="grid grid-cols-[2.5rem_1fr] gap-5 border-b border-white/10 py-5"
+            data-affiliate-principle
+          >
+            <span class="text-xs text-brand-300">
+              02
+            </span>
+
+            <p class="text-lg text-white/70">
+              Shared foundations.
+            </p>
+          </div>
+
+          <div
+            class="grid grid-cols-[2.5rem_1fr] gap-5 border-b border-white/10 py-5"
+            data-affiliate-principle
+          >
+            <span class="text-xs text-brand-300">
+              03
+            </span>
+
+            <p class="text-lg text-white/70">
+              Reusable digital products.
+            </p>
+          </div>
+
+          <div
+            class="grid grid-cols-[2.5rem_1fr] gap-5 border-b border-white/10 py-5"
+            data-affiliate-principle
+          >
+            <span class="text-xs text-brand-300">
+              04
+            </span>
+
+            <p class="text-lg text-white/70">
+              Built to scale.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div data-affiliate-stage>
+        <AffiliateNetwork />
+      </div>
+    </div>
+  </Container>
+</section>
