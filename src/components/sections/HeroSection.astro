@@ -1,0 +1,69 @@
+---
+import Container from "@/components/ui/Container.astro";
+import StackVisual from "@/components/visuals/StackVisual.astro";
+---
+
+<section
+  class="relative min-h-[210svh]"
+  data-motion-scene="hero"
+>
+  <div
+    class="sticky top-0 flex min-h-svh overflow-hidden"
+    data-hero-sticky
+  >
+    <div
+      class="pointer-events-none absolute left-1/2 top-1/2 size-[50rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-500/10 blur-[10rem]"
+      aria-hidden="true"
+    ></div>
+
+    <StackVisual />
+
+    <Container
+      class="relative z-10 flex min-h-svh flex-col justify-between pb-8 pt-28 md:pb-12"
+    >
+      <div>
+        <p
+          class="text-xs font-medium uppercase tracking-[0.22em] text-brand-300"
+          data-hero-eyebrow
+        >
+          The Moose Stack
+        </p>
+      </div>
+
+      <div class="relative">
+        <h1
+          class="max-w-[90rem] text-[clamp(4rem,10vw,10rem)] font-medium leading-[0.82] tracking-[-0.065em]"
+          data-hero-title
+        >
+          Technology built
+
+          <span
+            class="block text-white/55"
+            data-hero-title-muted
+          >
+            for better work.
+          </span>
+        </h1>
+      </div>
+
+      <div
+        class="flex items-end justify-between gap-8"
+        data-hero-footer
+      >
+        <p
+          class="max-w-sm text-sm leading-relaxed text-white/60 sm:text-base"
+        >
+          Data platforms, automation and digital products designed for
+          Great Place to Work affiliates.
+        </p>
+
+        <p
+          class="hidden text-xs uppercase tracking-[0.2em] text-white/40 sm:block"
+          data-scroll-label
+        >
+          Scroll to explore ↓
+        </p>
+      </div>
+    </Container>
+  </div>
+</section>
