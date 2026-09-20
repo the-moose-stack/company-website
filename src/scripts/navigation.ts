@@ -28,6 +28,25 @@ function getTarget(hash: string): HTMLElement | null {
   }
 }
 
+function updateActiveLink(hash: string): void {
+  const links = document.querySelectorAll<HTMLAnchorElement>(
+    SECTION_LINK_SELECTOR,
+  );
+
+  links.forEach((link) => {
+    const href = link.getAttribute("href");
+    const isActive = href === hash;
+
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+      link.classList.add("text-brand-300");
+    } else {
+      link.removeAttribute("aria-current");
+      link.classList.remove("text-brand-300");
+    }
+  });
+}
+
 function scrollToSection(
   target: HTMLElement,
   hash: string,
@@ -43,6 +62,11 @@ function scrollToSection(
     "",
     hash,
   );
+
+  /*
+   * Update active navigation state.
+   */
+  updateActiveLink(hash);
 
   /*
    * Accessibility:
@@ -124,4 +148,11 @@ export function init(): void {
       );
     });
   });
+
+  /*
+   * Initialize active link state based on current hash.
+   */
+  if (window.location.hash) {
+    updateActiveLink(window.location.hash);
+  }
 }

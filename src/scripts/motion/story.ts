@@ -7,29 +7,129 @@ export function init(): void {
 
   if (!scene) return;
 
+  const eyebrow = scene.querySelector<HTMLElement>(
+    "[data-story-eyebrow]",
+  );
+
   const lines = gsap.utils.toArray<HTMLElement>(
     scene.querySelectorAll("[data-story-line]"),
   );
 
-  if (!lines.length) return;
+  if (!eyebrow || !lines.length) return;
 
+  /*
+   * INITIAL STATE
+   *
+   * Hide the heading and sentences until the visitor
+   * scrolls into the Story section.
+   */
+  gsap.set(eyebrow, {
+    opacity: 0,
+  });
+
+  gsap.set(lines, {
+    opacity: 0,
+  });
+
+  /*
+   * SCROLL TIMELINE
+   *
+   * Start while Story is entering the viewport,
+   * rather than waiting until it reaches the top.
+   *
+   * This reduces the empty space between Hero
+   * disappearing and the first sentence appearing.
+   */
   const timeline = gsap.timeline({
+    defaults: {
+      ease: "none",
+    },
+
     scrollTrigger: {
       trigger: scene,
-      start: "top top",
+
+      start: "top 70%",
       end: "bottom bottom",
+
+      /*
+       * Standardized scrub value matching Hero section
+       * for consistent scroll animation feel across pages.
+       */
       scrub: 1,
+
+      invalidateOnRefresh: true,
     },
   });
 
-  lines.forEach((line, index) => {
+  /*
+   * PHASE 1
+   *
+   * Reveal the section heading immediately.
+   */
+  timeline.to(
+    eyebrow,
+    {
+      opacity: 1,
+      duration: 0.3,
+    },
+    0,
+  );
+
+  /*
+   * PHASE 2
+   *
+   * Start revealing the first sentence almost
+   * immediately, alongside the heading.
+   */
+  timeline.to(
+    lines[0],
+    {
+      opacity: 1,
+      duration: 0.9,
+    },
+    0.05,
+  );
+
+  /*
+   * PHASE 3
+   *
+   * Reveal the second sentence as scrolling continues.
+   */
+  if (lines[1]) {
     timeline.to(
-      line,
+      lines[1],
       {
-        color: "rgba(255, 255, 255, 1)",
-        duration: 1,
+        opacity: 1,
+        duration: 1.1,
       },
-      index,
+      1.0,
     );
-  });
+  }
+
+  /*
+   * PHASE 4
+   *
+   * Reveal the third sentence.
+   */
+  if (lines[2]) {
+    timeline.to(
+      lines[2],
+      {
+        opacity: 1,
+        duration: 1.1,
+      },
+      2.1,
+    );
+  }
+
+  /*
+   * Keep the completed Story visible briefly
+   * before transitioning into Ecosystem.
+   */
+  timeline.to(
+    {},
+    {
+      duration: 0.3,
+    },
+  );
 }

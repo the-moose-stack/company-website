@@ -235,7 +235,11 @@ export function init(): void {
         trigger: scene,
         start: "top top",
         end: "bottom bottom",
-        scrub: 0.8,
+        /*
+         * Standardized scrub timing across all
+         * sections for consistent animation feel.
+         */
+        scrub: 1,
       },
     });
 

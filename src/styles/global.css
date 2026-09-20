@@ -10,9 +10,6 @@
   --color-brand-400: #55a0ff;
   --color-brand-300: #84baff;
 
-  --color-surface-dark: #001126;
-  --color-surface-light: #f4f5f7;
-
   --font-sans:
     Inter,
     ui-sans-serif,
@@ -28,6 +25,12 @@
 
   --site-header-height: 5rem;
   --site-gutter: 1.25rem;
+
+  /* Animation timing standardization */
+  --scroll-scrub: 1;
+  --transition-fast: 200ms;
+  --transition-normal: 300ms;
+  --transition-slow: 500ms;
 }
 
 @media (min-width: 40rem) {
@@ -45,6 +48,7 @@
 html {
   background: var(--color-brand-950);
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -70,9 +74,22 @@ a {
   text-decoration: none;
 }
 
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-brand-400);
   outline-offset: 4px;
+}
+
+[data-story-line] {
+  transition: color var(--transition-normal) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-site-header] {
+  will-change: background-color;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -88,13 +105,7 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
 
-[data-story-line] {
-  transition: color 0.2s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
   [data-story-line] {
     color: white;
   }

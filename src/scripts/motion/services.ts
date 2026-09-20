@@ -49,7 +49,11 @@ export function init(): void {
         trigger: row,
         start: "top 82%",
         end: "top 45%",
-        scrub: 0.8,
+        /*
+         * Standardized scrub value for consistent
+         * scroll-driven animation feel.
+         */
+        scrub: 1,
       },
     });
 

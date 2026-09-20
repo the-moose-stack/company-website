@@ -9,18 +9,27 @@ const formatNumber = (value: number): string =>
 
 <section
   id="testimonials"
-  class="relative overflow-hidden bg-surface-light text-brand-950"
+  class="relative overflow-hidden bg-brand-950 text-white"
   data-motion-scene="testimonials"
 >
+  <div
+    class="pointer-events-none absolute inset-0"
+    aria-hidden="true"
+  >
+    <div
+      class="absolute left-[35%] top-[10%] size-[45rem] rounded-full bg-brand-500/[0.06] blur-[12rem]"
+    ></div>
+  </div>
+
   <!-- Heading -->
-  <Container class="pb-16 pt-24 md:pb-20 md:pt-32 lg:pt-40">
+  <Container class="relative z-10 pb-16 pt-28 md:pb-20 md:pt-40 lg:pt-48">
     <div
       class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
       data-testimonials-header
     >
       <div>
         <p
-          class="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-brand-600"
+          class="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-brand-300"
           data-testimonials-eyebrow
         >
           From the affiliates
@@ -35,7 +44,7 @@ const formatNumber = (value: number): string =>
       </div>
 
       <p
-        class="max-w-sm text-sm leading-relaxed text-brand-950/45 md:text-right md:text-base"
+        class="max-w-sm text-sm leading-relaxed text-white/40 md:text-right md:text-base"
         data-testimonials-intro
       >
         Technology built around the realities of local affiliate teams.
@@ -43,22 +52,19 @@ const formatNumber = (value: number): string =>
     </div>
   </Container>
 
-  <!-- Marquee -->
+  <!-- Continuous marquee -->
   <div
-    class="relative pb-24 md:pb-32 lg:pb-40"
+    class="relative z-10 pb-28 md:pb-40 lg:pb-48"
     data-testimonials-marquee
   >
-    <!--
-      Edge fades make cards feel as though they continue
-      beyond the viewport.
-    -->
+    <!-- Edge masking -->
     <div
-      class="pointer-events-none absolute inset-y-0 left-0 z-10 w-[8vw] bg-gradient-to-r from-surface-light to-transparent"
+      class="pointer-events-none absolute inset-y-0 left-0 z-20 w-[8vw] bg-gradient-to-r from-brand-950 to-transparent"
       aria-hidden="true"
     ></div>
 
     <div
-      class="pointer-events-none absolute inset-y-0 right-0 z-10 w-[8vw] bg-gradient-to-l from-surface-light to-transparent"
+      class="pointer-events-none absolute inset-y-0 right-0 z-20 w-[8vw] bg-gradient-to-l from-brand-950 to-transparent"
       aria-hidden="true"
     ></div>
 
@@ -66,7 +72,7 @@ const formatNumber = (value: number): string =>
       class="flex w-max will-change-transform"
       data-testimonials-track
     >
-      <!-- First copy -->
+      <!-- First group -->
       <div
         class="flex shrink-0 gap-6 pr-6 md:gap-10 md:pr-10"
         data-testimonials-group
@@ -83,9 +89,14 @@ const formatNumber = (value: number): string =>
                 flex-col
                 justify-between
                 border
-                border-brand-950/10
-                bg-white/30
+                border-white/10
+                bg-brand-900/55
                 p-7
+                backdrop-blur-sm
+                transition-colors
+                duration-500
+                hover:border-brand-400/25
+                hover:bg-brand-900/75
                 sm:w-[68vw]
                 md:min-h-[36rem]
                 md:w-[52vw]
@@ -98,7 +109,7 @@ const formatNumber = (value: number): string =>
               <div>
                 <div class="mb-10 flex items-start justify-between gap-5">
                   <p
-                    class="text-xs font-semibold tracking-[0.18em] text-brand-600"
+                    class="text-xs font-semibold tracking-[0.18em] text-brand-300"
                   >
                     {formatNumber(index + 1)}
                   </p>
@@ -109,14 +120,14 @@ const formatNumber = (value: number): string =>
                         class="
                           rounded-full
                           border
-                          border-brand-950/10
+                          border-white/10
                           px-3
                           py-1.5
                           text-[0.6rem]
                           font-semibold
                           uppercase
                           tracking-[0.15em]
-                          text-brand-950/35
+                          text-white/30
                         "
                       >
                         Placeholder
@@ -140,7 +151,7 @@ const formatNumber = (value: number): string =>
               </div>
 
               <footer
-                class="mt-16 grid gap-6 border-t border-brand-950/10 pt-6 sm:grid-cols-[1fr_auto]"
+                class="mt-16 grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-[1fr_auto]"
               >
                 <div>
                   <p class="font-semibold">
@@ -148,7 +159,7 @@ const formatNumber = (value: number): string =>
                   </p>
 
                   <p
-                    class="mt-1 text-sm leading-relaxed text-brand-950/45"
+                    class="mt-1 text-sm leading-relaxed text-white/40"
                   >
                     {testimonial.role}
                     <br />
@@ -158,13 +169,13 @@ const formatNumber = (value: number): string =>
 
                 <div class="sm:text-right">
                   <p
-                    class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-brand-600"
+                    class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-brand-300"
                   >
                     Context
                   </p>
 
                   <p
-                    class="mt-2 max-w-[15rem] text-sm leading-relaxed text-brand-950/45"
+                    class="mt-2 max-w-[15rem] text-sm leading-relaxed text-white/40"
                   >
                     {testimonial.context}
                   </p>
@@ -175,12 +186,7 @@ const formatNumber = (value: number): string =>
         }
       </div>
 
-      <!--
-        Identical second copy for the seamless loop.
-
-        aria-hidden prevents screen readers from reading every
-        testimonial twice.
-      -->
+      <!-- Duplicate group for seamless loop -->
       <div
         class="flex shrink-0 gap-6 pr-6 md:gap-10 md:pr-10"
         aria-hidden="true"
@@ -198,9 +204,10 @@ const formatNumber = (value: number): string =>
                 flex-col
                 justify-between
                 border
-                border-brand-950/10
-                bg-white/30
+                border-white/10
+                bg-brand-900/55
                 p-7
+                backdrop-blur-sm
                 sm:w-[68vw]
                 md:min-h-[36rem]
                 md:w-[52vw]
@@ -212,7 +219,7 @@ const formatNumber = (value: number): string =>
               <div>
                 <div class="mb-10 flex items-start justify-between gap-5">
                   <p
-                    class="text-xs font-semibold tracking-[0.18em] text-brand-600"
+                    class="text-xs font-semibold tracking-[0.18em] text-brand-300"
                   >
                     {formatNumber(index + 1)}
                   </p>
@@ -223,14 +230,14 @@ const formatNumber = (value: number): string =>
                         class="
                           rounded-full
                           border
-                          border-brand-950/10
+                          border-white/10
                           px-3
                           py-1.5
                           text-[0.6rem]
                           font-semibold
                           uppercase
                           tracking-[0.15em]
-                          text-brand-950/35
+                          text-white/30
                         "
                       >
                         Placeholder
@@ -254,7 +261,7 @@ const formatNumber = (value: number): string =>
               </div>
 
               <footer
-                class="mt-16 grid gap-6 border-t border-brand-950/10 pt-6 sm:grid-cols-[1fr_auto]"
+                class="mt-16 grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-[1fr_auto]"
               >
                 <div>
                   <p class="font-semibold">
@@ -262,7 +269,7 @@ const formatNumber = (value: number): string =>
                   </p>
 
                   <p
-                    class="mt-1 text-sm leading-relaxed text-brand-950/45"
+                    class="mt-1 text-sm leading-relaxed text-white/40"
                   >
                     {testimonial.role}
                     <br />
@@ -272,13 +279,13 @@ const formatNumber = (value: number): string =>
 
                 <div class="sm:text-right">
                   <p
-                    class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-brand-600"
+                    class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-brand-300"
                   >
                     Context
                   </p>
 
                   <p
-                    class="mt-2 max-w-[15rem] text-sm leading-relaxed text-brand-950/45"
+                    class="mt-2 max-w-[15rem] text-sm leading-relaxed text-white/40"
                   >
                     {testimonial.context}
                   </p>
@@ -292,7 +299,7 @@ const formatNumber = (value: number): string =>
 
     <Container>
       <div
-        class="mt-7 flex items-center justify-between text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-brand-950/30"
+        class="mt-7 flex items-center justify-between text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-white/25"
       >
         <span>
           Hover to pause
@@ -305,3 +312,15 @@ const formatNumber = (value: number): string =>
     </Container>
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    [data-testimonials-marquee] {
+      overflow-x: auto;
+    }
+
+    [data-testimonials-track] {
+      transform: none !important;
+    }
+  }
+</style>

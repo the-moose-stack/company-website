@@ -1,124 +1,112 @@
 ---
 import * as Site from "@/config/site";
-
 import Container from "@/components/ui/Container.astro";
 ---
 
 <section
   id="contact"
-  class="relative flex min-h-svh overflow-hidden bg-brand-500 text-white"
+  class="relative min-h-[180svh] bg-brand-950 text-white"
   data-motion-scene="contact"
 >
-  <!-- Ambient background elements -->
   <div
-    class="pointer-events-none absolute inset-0"
-    aria-hidden="true"
+    class="sticky top-0 flex min-h-svh overflow-hidden pt-[var(--site-header-height)]"
+    data-contact-sticky
   >
+    <!-- Expanding electric-blue background -->
     <div
-      class="absolute -right-[15vw] -top-[20vw] size-[55vw] rounded-full border border-white/15"
-      data-contact-orbit="outer"
+      class="pointer-events-none absolute bottom-[-28vmax] right-[-22vmax] size-[80vmax] rounded-full bg-brand-500"
+      aria-hidden="true"
+      data-contact-takeover
     ></div>
 
+    <!-- Subtle ambient orbit -->
     <div
-      class="absolute -right-[6vw] -top-[10vw] size-[38vw] rounded-full border border-white/10"
-      data-contact-orbit="inner"
+      class="pointer-events-none absolute bottom-[-20vmax] right-[-15vmax] size-[55vmax] rounded-full border border-white/10"
+      aria-hidden="true"
+      data-contact-orbit
     ></div>
 
-    <div
-      class="absolute bottom-[-25vw] left-[-10vw] size-[45vw] rounded-full bg-white/[0.06] blur-[2px]"
-      data-contact-glow
-    ></div>
-  </div>
-
-  <Container
-    class="relative z-10 flex min-h-svh flex-col justify-between py-10 pt-28 md:py-14 md:pt-32"
-  >
-    <!-- Top -->
-    <div
-      class="flex items-start justify-between gap-8"
-      data-contact-top
+    <Container
+      class="relative z-10 flex min-h-svh flex-col justify-between pb-12 pt-28 md:pb-16 md:pt-32"
     >
-      <p
-        class="text-xs font-semibold uppercase tracking-[0.22em] text-white/70"
+      <!-- Top label -->
+      <div
+        class="flex items-start justify-between gap-8"
+        data-contact-top
       >
-        Start a conversation
-      </p>
-
-      <p
-        class="hidden max-w-xs text-right text-sm leading-relaxed text-white/60 md:block"
-      >
-        Have an idea, a challenge, or something that should work better?
-      </p>
-    </div>
-
-    <!-- Main CTA -->
-    <div
-      class="my-auto py-20"
-      data-contact-content
-    >
-      <h2
-        class="max-w-[90rem] text-[clamp(4.5rem,10vw,11rem)] font-medium leading-[0.82] tracking-[-0.07em]"
-        data-contact-title
-      >
-        Have something
-
-        <span class="block text-white/55">
-          we should build?
-        </span>
-      </h2>
-
-      <a
-        href={`mailto:${Site.contact.email}`}
-        class="
-          group
-          mt-12
-          inline-flex
-          items-center
-          gap-5
-          border-b
-          border-white/40
-          pb-3
-          text-[clamp(1.5rem,2.4vw,2.75rem)]
-          font-medium
-          tracking-[-0.04em]
-          transition-colors
-          duration-300
-          hover:border-white
-          md:mt-16
-        "
-        data-contact-link
-      >
-        <span>
-          Let's talk
-        </span>
-
-        <span
-          class="inline-block transition-transform duration-300 group-hover:translate-x-2 group-hover:-translate-y-2"
-          aria-hidden="true"
+        <p
+          class="text-xs font-semibold uppercase tracking-[0.22em] text-white/70"
         >
-          ↗
-        </span>
-      </a>
-    </div>
+          Start a conversation
+        </p>
 
-    <!-- Bottom -->
-    <div
-      class="flex flex-col gap-5 border-t border-white/20 pt-7 sm:flex-row sm:items-end sm:justify-between"
-      data-contact-bottom
-    >
-      <p
-        class="max-w-md text-sm leading-relaxed text-white/60"
-      >
-        Data platforms, automation and digital products for
-        Great Place to Work affiliates.
-      </p>
+        <p
+          class="hidden max-w-xs text-right text-sm leading-relaxed text-white/60 md:block"
+        >
+          Have an idea, a challenge, or something that should work better?
+        </p>
+      </div>
 
-      <a
-        href={`mailto:${Site.contact.email}`}
-        class="text-sm font-medium text-white"
+      <!-- Main call to action -->
+      <div
+        class="my-auto py-20"
+        data-contact-content
       >
-        {Site.contact.email}
-      </a>
-    </div>
-  </Container>
+        <h2
+          class="max-w-[90rem] text-[clamp(4.5rem,10vw,11rem)] font-medium leading-[0.82] tracking-[-0.07em]"
+          data-contact-title
+        >
+          Have something
+
+          <span class="block text-white/55">
+            we should build?
+          </span>
+        </h2>
+
+        <a
+          href={`mailto:${Site.contact.email}`}
+          class="
+            group
+            mt-12
+            inline-flex
+            items-center
+            gap-5
+            border-b
+            border-white/40
+            pb-3
+            text-[clamp(1.5rem,2.4vw,2.75rem)]
+            font-medium
+            tracking-[-0.04em]
+            transition-colors
+            duration-300
+            hover:border-white
+            md:mt-16
+          "
+          data-contact-link
+        >
+          <span>Let's talk</span>
+
+          <span
+            class="inline-block transition-transform duration-300 group-hover:translate-x-2 group-hover:-translate-y-2"
+            aria-hidden="true"
+          >
+            ↗
+          </span>
+        </a>
+      </div>
+    </Container>
+  </div>
 </section>
+
+<style>
+  [data-contact-takeover] {
+    transform: scale(0.18);
+    transform-origin: 50% 50%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-contact-takeover] {
+      transform: scale(4);
+    }
+  }
+</style>
