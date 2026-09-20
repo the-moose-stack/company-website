@@ -22,14 +22,14 @@ export function init(): void {
       opacity: 1,
       scrollTrigger: {
         trigger: section,
-        start: "top 120px",
-        end: `top +=${headerHeight}`,
+        start: "top 50%",
+        end: "top 80px",
         onUpdate: (self) => {
           /*
            * Calculate opacity based on scroll progress:
-           * - At start (0): full opacity
-           * - At end (1): 0 opacity (faded out at header)
-           * Fade happens only in the final portion of scroll
+           * - At start (50% of viewport): full opacity
+           * - At end (80px from top): 0 opacity
+           * Subtle, gradual fade over extended scroll distance
            */
           const opacity = 1 - self.progress;
           gsap.set(section, { opacity });
