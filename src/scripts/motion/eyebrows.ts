@@ -7,30 +7,31 @@ export function init(): void {
     ),
   ) * 16; // Convert rem to pixels (1rem = 16px)
 
-  const eyebrows = gsap.utils.toArray<HTMLElement>([
+  const headerSections = gsap.utils.toArray<HTMLElement>([
     "[data-contact-top]",
-    "[data-ecosystem-eyebrow]",
+    "[data-contact-content]",
+    "[data-ecosystem-heading]",
     "[data-affiliates-eyebrow]",
-    "[data-story-eyebrow]",
-    "[data-testimonials-eyebrow]",
-    "[data-services-header] > p", // Services header label
+    "[data-story-content]",
+    "[data-testimonials-header]",
+    "[data-services-header]",
   ].map((selector) => document.querySelectorAll(selector)).flat());
 
-  eyebrows.forEach((eyebrow) => {
-    gsap.to(eyebrow, {
+  headerSections.forEach((section) => {
+    gsap.to(section, {
       opacity: 1,
       scrollTrigger: {
-        trigger: eyebrow,
+        trigger: section,
         start: "top center",
         end: `top +=${headerHeight}`,
         onUpdate: (self) => {
           /*
-           * Calculate opacity based on progress:
+           * Calculate opacity based on scroll progress:
            * - At start (0): full opacity
-           * - At end (1): 0 opacity
+           * - At end (1): 0 opacity (faded out at header)
            */
           const opacity = 1 - self.progress;
-          gsap.set(eyebrow, { opacity });
+          gsap.set(section, { opacity });
         },
       },
     });
