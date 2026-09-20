@@ -325,26 +325,4 @@ export function init(): void {
       );
   });
 
-  /*
-   * Fade effect: header content fades as it approaches fixed header.
-   * Consistent timing across all sections.
-   */
-  const heading = scene.querySelector<HTMLElement>(
-    "[data-ecosystem-heading]",
-  );
-
-  if (heading) {
-    gsap.to(heading, {
-      opacity: 1,
-      scrollTrigger: {
-        trigger: scene,
-        start: "top 50%",
-        end: "top 80px",
-        onUpdate: (self) => {
-          const opacity = 1 - self.progress;
-          gsap.set(heading, { opacity });
-        },
-      },
-    });
-  }
 }
