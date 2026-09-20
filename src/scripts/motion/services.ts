@@ -101,4 +101,27 @@ export function init(): void {
         0.2,
       );
   });
+
+  /*
+   * Fade effect: header content fades as it approaches fixed header.
+   * Consistent timing across all sections.
+   */
+  const headerElement = scene.querySelector<HTMLElement>(
+    "[data-services-header]",
+  );
+
+  if (headerElement) {
+    gsap.to(headerElement, {
+      opacity: 1,
+      scrollTrigger: {
+        trigger: scene,
+        start: "top 50%",
+        end: "top 80px",
+        onUpdate: (self) => {
+          const opacity = 1 - self.progress;
+          gsap.set(headerElement, { opacity });
+        },
+      },
+    });
+  }
 }

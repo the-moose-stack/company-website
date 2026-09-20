@@ -209,4 +209,23 @@ export function init(): void {
     yoyo: true,
     ease: "sine.inOut",
   });
+
+  /*
+   * Fade effect: header content fades as it approaches fixed header.
+   * Consistent timing across all sections.
+   */
+  if (eyebrow && title && description) {
+    gsap.to([eyebrow, title, description], {
+      opacity: 1,
+      scrollTrigger: {
+        trigger: scene,
+        start: "top 50%",
+        end: "top 80px",
+        onUpdate: (self) => {
+          const opacity = 1 - self.progress;
+          gsap.set([eyebrow, title, description], { opacity });
+        },
+      },
+    });
+  }
 }

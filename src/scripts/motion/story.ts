@@ -132,4 +132,27 @@ export function init(): void {
       duration: 0.3,
     },
   );
+
+  /*
+   * Fade effect: header content fades as it approaches fixed header.
+   * Consistent timing across all sections.
+   */
+  const content = scene.querySelector<HTMLElement>(
+    "[data-story-content]",
+  );
+
+  if (content) {
+    gsap.to(content, {
+      opacity: 1,
+      scrollTrigger: {
+        trigger: scene,
+        start: "top 50%",
+        end: "top 80px",
+        onUpdate: (self) => {
+          const opacity = 1 - self.progress;
+          gsap.set(content, { opacity });
+        },
+      },
+    });
+  }
 }
