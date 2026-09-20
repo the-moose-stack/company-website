@@ -7,6 +7,14 @@ export function init(): void {
 
   if (!scene) return;
 
+  const takeover = scene.querySelector<HTMLElement>(
+    "[data-contact-takeover]",
+  );
+
+  const orbit = scene.querySelector<HTMLElement>(
+    "[data-contact-orbit]",
+  );
+
   const top = scene.querySelector<HTMLElement>(
     "[data-contact-top]",
   );
@@ -19,141 +27,92 @@ export function init(): void {
     "[data-contact-link]",
   );
 
-  const bottom = scene.querySelector<HTMLElement>(
-    "[data-contact-bottom]",
-  );
+  if (!takeover || !top || !title || !link) return;
 
-  const outerOrbit = scene.querySelector<HTMLElement>(
-    '[data-contact-orbit="outer"]',
-  );
+  gsap.set(takeover, {
+    scale: 0.18,
+    transformOrigin: "50% 50%",
+  });
 
-  const innerOrbit = scene.querySelector<HTMLElement>(
-    '[data-contact-orbit="inner"]',
-  );
+  gsap.set([top, title, link], {
+    opacity: 0,
+  });
 
-  const glow = scene.querySelector<HTMLElement>(
-    "[data-contact-glow]",
-  );
+  gsap.set(top, { y: 20 });
+  gsap.set(title, { y: 80 });
+  gsap.set(link, { y: 30 });
 
-  if (
-    !top ||
-    !title ||
-    !link ||
-    !bottom
-  ) {
-    return;
-  }
-
-  /*
-   * Main entrance.
-   */
-  const entrance = gsap.timeline({
+  const timeline = gsap.timeline({
     scrollTrigger: {
       trigger: scene,
-      start: "top 70%",
-      once: true,
-    },
-    defaults: {
-      ease: "power3.out",
+      start: "top bottom",
+      end: "bottom bottom",
+      /*
+       * Standardized scrub timing for consistent
+       * scroll animation experience across sections.
+       */
+      scrub: 1,
     },
   });
 
-  entrance
-    .from(top, {
-      opacity: 0,
-      y: 20,
-      duration: 0.6,
-    })
-    .from(
+  timeline.to(
+    takeover,
+    {
+      scale: 3.6,
+      duration: 1.7,
+      ease: "power2.inOut",
+    },
+    0,
+  );
+
+  if (orbit) {
+    timeline.fromTo(
+      orbit,
+      {
+        opacity: 0,
+        scale: 0.6,
+        rotate: 0,
+      },
+      {
+        opacity: 1,
+        scale: 1.8,
+        rotate: 18,
+        duration: 1.3,
+        ease: "none",
+      },
+      0.25,
+    );
+  }
+
+  timeline
+    .to(
+      top,
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.45,
+        ease: "power2.out",
+      },
+      1.05,
+    )
+    .to(
       title,
       {
-        opacity: 0,
-        y: 90,
-        duration: 1.15,
+        opacity: 1,
+        y: 0,
+        duration: 0.75,
+        ease: "power3.out",
       },
-      "-=0.25",
+      1.15,
     )
-    .from(
+    .to(
       link,
       {
-        opacity: 0,
-        y: 35,
-        duration: 0.75,
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        ease: "power3.out",
       },
-      "-=0.5",
-    )
-    .from(
-      bottom,
-      {
-        opacity: 0,
-        y: 20,
-        duration: 0.65,
-      },
-      "-=0.35",
+      1.4,
     );
-
-  /*
-   * Very subtle ambient movement.
-   *
-   * This should never compete with the CTA.
-   */
-  if (outerOrbit) {
-    gsap.to(outerOrbit, {
-      rotate: 10,
-      xPercent: -4,
-      yPercent: 3,
-      duration: 14,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut",
-      transformOrigin: "50% 50%",
-    });
-  }
-
-  if (innerOrbit) {
-    gsap.to(innerOrbit, {
-      rotate: -12,
-      xPercent: 4,
-      yPercent: -3,
-      duration: 11,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut",
-      transformOrigin: "50% 50%",
-    });
-  }
-
-  if (glow) {
-    gsap.to(glow, {
-      scale: 1.12,
-      xPercent: 4,
-      duration: 8,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut",
-      transformOrigin: "50% 50%",
-    });
-  }
-
-  /*
-   * Slight scroll movement gives the heading some
-   * depth as the visitor moves through the final scene.
-   */
-  gsap.fromTo(
-    title,
-    {
-      yPercent: 4,
-    },
-    {
-      yPercent: -4,
-      ease: "none",
-
-      scrollTrigger: {
-        trigger: scene,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 1.5,
-      },
-    },
-  );
 }

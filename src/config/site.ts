@@ -1,7 +1,7 @@
 export const name = "The Moose Stack";
 
 export const description =
-  "Technology, data infrastructure and digital products built for Great Place to Work affiliates.";
+  "We build data platforms, automation and digital products that connect systems, simplify workflows and turn data into meaningful experiences.";
 
 export const url = "https://themoosestack.com";
 

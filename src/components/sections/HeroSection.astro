@@ -11,22 +11,17 @@ import StackVisual from "@/components/visuals/StackVisual.astro";
     class="sticky top-0 flex min-h-svh overflow-hidden"
     data-hero-sticky
   >
-    <div
-      class="pointer-events-none absolute left-1/2 top-1/2 size-[50rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-500/10 blur-[10rem]"
-      aria-hidden="true"
-    ></div>
-
     <StackVisual />
 
     <Container
-      class="relative z-10 flex min-h-svh flex-col justify-between pb-8 pt-28 md:pb-12"
+      class="relative z-10 flex min-h-svh flex-col justify-between pb-8 pt-[calc(var(--site-header-height)_+_3rem)] md:pb-12"
     >
       <div>
         <p
-          class="text-xs font-medium uppercase tracking-[0.22em] text-brand-300"
+          class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-300 md:text-sm"
           data-hero-eyebrow
         >
-          The Moose Stack
+          Data. Technology. Digital products.
         </p>
       </div>
 
@@ -53,8 +48,7 @@ import StackVisual from "@/components/visuals/StackVisual.astro";
         <p
           class="max-w-sm text-sm leading-relaxed text-white/60 sm:text-base"
         >
-          Data platforms, automation and digital products designed for
-          Great Place to Work affiliates.
+          Connecting data, systems and teams through purposeful technology.
         </p>
 
         <p
