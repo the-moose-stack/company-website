@@ -1,112 +1,42 @@
 ---
 import * as Site from "@/config/site";
-import Container from "@/components/ui/Container.astro";
+
 ---
 
-<section
-  id="contact"
-  class="relative min-h-[180svh] bg-brand-950 text-white"
-  data-motion-scene="contact"
->
+<section id="contact" class="px-[var(--site-gutter)] py-16 md:py-24">
   <div
-    class="sticky top-0 flex min-h-svh overflow-hidden pt-[var(--site-header-height)]"
-    data-contact-sticky
+    class="relative mx-auto max-w-[1600px] overflow-hidden rounded-3xl bg-ink text-white"
+    data-reveal
   >
-    <!-- Expanding electric-blue background -->
     <div
-      class="pointer-events-none absolute bottom-[-28vmax] right-[-22vmax] size-[80vmax] rounded-full bg-brand-500"
+      class="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full bg-brand-600/40 blur-[8rem]"
       aria-hidden="true"
-      data-contact-takeover
-    ></div>
-
-    <!-- Subtle ambient orbit -->
-    <div
-      class="pointer-events-none absolute bottom-[-20vmax] right-[-15vmax] size-[55vmax] rounded-full border border-white/10"
-      aria-hidden="true"
-      data-contact-orbit
-    ></div>
-
-    <Container
-      class="relative z-10 flex min-h-svh flex-col justify-between pb-12 pt-28 md:pb-16 md:pt-32"
     >
-      <!-- Top label -->
-      <div
-        class="flex items-start justify-between gap-8"
-        data-contact-top
+    </div>
+
+    <div class="relative px-7 py-20 md:px-16 md:py-28 lg:px-24 lg:py-32">
+      <h2
+        class="max-w-3xl text-[clamp(2.5rem,5.5vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]"
       >
-        <p
-          class="text-xs font-semibold uppercase tracking-[0.22em] text-white/70"
-        >
-          Start a conversation
-        </p>
+        Ready to bring your data together?
+      </h2>
 
-        <p
-          class="hidden max-w-xs text-right text-sm leading-relaxed text-white/60 md:block"
-        >
-          Have an idea, a challenge, or something that should work better?
-        </p>
-      </div>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/65">
+        Tell us about your current setup and analytics needs, and together we’ll
+        shape a solution that works for your team. Whether you have a clear
+        vision or are simply exploring your options, we’d love to hear from you.
+      </p>
 
-      <!-- Main call to action -->
-      <div
-        class="my-auto py-20"
-        data-contact-content
+      <a
+        href={`mailto:${Site.contact.email}`}
+        class="group mt-10 inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-7 text-[0.95rem] font-medium text-ink transition-colors duration-200 hover:bg-brand-300"
       >
-        <h2
-          class="max-w-[90rem] text-[clamp(4.5rem,10vw,11rem)] font-medium leading-[0.82] tracking-[-0.07em]"
-          data-contact-title
+        {Site.contact.email}
+        <span
+          class="transition-transform duration-200 group-hover:translate-x-1"
+          aria-hidden="true">→</span
         >
-          Have something
-
-          <span class="block text-white/55">
-            we should build?
-          </span>
-        </h2>
-
-        <a
-          href={`mailto:${Site.contact.email}`}
-          class="
-            group
-            mt-12
-            inline-flex
-            items-center
-            gap-5
-            border-b
-            border-white/40
-            pb-3
-            text-[clamp(1.5rem,2.4vw,2.75rem)]
-            font-medium
-            tracking-[-0.04em]
-            transition-colors
-            duration-300
-            hover:border-white
-            md:mt-16
-          "
-          data-contact-link
-        >
-          <span>Let's talk</span>
-
-          <span
-            class="inline-block transition-transform duration-300 group-hover:translate-x-2 group-hover:-translate-y-2"
-            aria-hidden="true"
-          >
-            ↗
-          </span>
-        </a>
-      </div>
-    </Container>
+      </a>
+    </div>
   </div>
 </section>
-
-<style>
-  [data-contact-takeover] {
-    transform: scale(0.18);
-    transform-origin: 50% 50%;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    [data-contact-takeover] {
-      transform: scale(4);
-    }
-  }
-</style>

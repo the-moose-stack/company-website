@@ -1,0 +1,54 @@
+---
+import { addOns } from "@/data/solution";
+
+import Container from "@/components/ui/Container.astro";
+---
+
+<section id="add-ons">
+  <Container class="py-24 md:py-32 lg:py-40">
+    <header class="max-w-2xl" data-reveal>
+      <p class="mb-5 text-sm font-medium text-brand-600">Add-ons</p>
+
+      <h2
+        class="text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
+      >
+        Extend it when you're ready.
+      </h2>
+
+      <p class="mt-6 text-lg leading-relaxed text-ink/65">
+        Each add-on builds on the same warehouse, so there is nothing to
+        rebuild and nothing to migrate.
+      </p>
+    </header>
+
+    <div class="mt-14 grid gap-5 md:mt-20 md:grid-cols-3">
+      {
+        addOns.map((addOn, index) => (
+          <article
+            class="group flex flex-col justify-between rounded-2xl border border-ink/10 bg-white/60 p-7 transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_60px_-30px_rgb(0_17_38/0.3)] md:p-8"
+            data-reveal
+            style={`--reveal-index: ${index}`}
+          >
+            <div>
+              <span class="inline-flex rounded-full border border-dashed border-ink/25 px-3 py-1 text-xs font-medium text-ink/55">
+                Add-on
+              </span>
+
+              <h3 class="mt-8 text-2xl font-semibold leading-tight tracking-[-0.025em]">
+                {addOn.title}
+              </h3>
+
+              <p class="mt-4 leading-relaxed text-ink/60">
+                {addOn.description}
+              </p>
+            </div>
+
+            <p class="mt-10 border-t border-ink/10 pt-5 text-sm font-medium text-brand-600">
+              {addOn.detail}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </Container>
+</section>
