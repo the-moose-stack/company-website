@@ -52,8 +52,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
+      # Blocks only on critical issues. High/moderate advisories in build-time
+      # tooling are reported weekly by audit.yml instead of blocking deploys.
       - name: Audit production dependencies
-        run: npm audit --omit=dev --audit-level=high
+        run: npm audit --omit=dev --audit-level=critical
 
   lighthouse:
     name: Lighthouse
