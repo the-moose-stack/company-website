@@ -1,0 +1,42 @@
+---
+import { getDictionary, getLocale, localePath, locales } from "@/i18n";
+
+const t = getDictionary(Astro.url);
+const current = getLocale(Astro.url);
+
+const names = { en: "English", nl: "Nederlands" } as const;
+---
+
+<nav aria-label={t.common.languageSwitcher}>
+  <ul class="flex items-center gap-0.5">
+    {
+      locales.map((code) => (
+        <li>
+          <a
+            href={localePath(code)}
+            hreflang={code}
+            lang={code}
+            data-lang-link={code}
+            aria-current={code === current ? "true" : undefined}
+            aria-label={names[code]}
+            title={names[code]}
+            class="flex min-h-11 items-center rounded-full px-2 text-xs font-medium uppercase text-ink/40 transition-colors duration-200 hover:text-ink aria-[current=true]:text-ink"
+          >
+            {code}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  // Remember an explicit choice so the root page respects it next time.
+  document.querySelectorAll<HTMLAnchorElement>("[data-lang-link]").forEach((link) => {
+    link.addEventListener("click", () => {
+      try {
+        localStorage.setItem("lang", link.dataset.langLink ?? "en");
+      } catch {}
+    });
+  });
+</script>
