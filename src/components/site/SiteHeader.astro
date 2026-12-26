@@ -1,65 +1,37 @@
 ---
+import { Image } from "astro:assets";
+
 import * as Site from "@/config/site";
+
+import logo from "@/assets/logo.png";
 
 import Container from "@/components/ui/Container.astro";
 ---
 
 <header
-  class="fixed inset-x-0 top-0 z-50 border-b border-white/5 backdrop-blur-lg transition-colors duration-300"
+  class="group/header fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-300 data-[scrolled=true]:border-ink/10 data-[scrolled=true]:bg-paper/85 data-[scrolled=true]:backdrop-blur-md"
   data-site-header
 >
   <Container
     class="grid h-[var(--site-header-height)] grid-cols-[1fr_auto] items-center gap-6 lg:grid-cols-[1fr_auto_1fr]"
   >
-    <!-- Brand -->
     <a
       href="/"
-      class="relative z-10 w-fit text-sm font-semibold uppercase tracking-[0.16em] text-white transition-colors duration-300 hover:text-brand-300 md:text-base"
+      class="flex w-fit items-center"
       aria-label={`${Site.name} home`}
     >
-      The Moose Stack
+      <Image src={logo} alt={Site.name} height={72} class="h-9 w-auto" loading="eager" />
     </a>
 
-    <!-- Primary navigation -->
-    <nav
-      class="hidden lg:block"
-      aria-label="Primary navigation"
-    >
-      <ul class="flex items-center gap-10">
+    <nav class="hidden lg:block" aria-label="Primary navigation">
+      <ul class="flex items-center gap-8">
         {
           Site.navigation.map((item) => (
             <li>
               <a
                 href={item.href}
-                class="
-                  relative
-                  inline-flex
-                  min-h-11
-                  items-center
-                  whitespace-nowrap
-                  text-base
-                  font-semibold
-                  tracking-[-0.01em]
-                  text-white/90
-                  transition-colors
-                  duration-300
-                  hover:text-brand-300
-                  focus-visible:text-brand-300
-
-                  after:absolute
-                  after:bottom-1
-                  after:left-0
-                  after:h-px
-                  after:w-full
-                  after:origin-left
-                  after:scale-x-0
-                  after:bg-brand-300
-                  after:transition-transform
-                  after:duration-300
-
-                  hover:after:scale-x-100
-                  focus-visible:after:scale-x-100
-                "
+                data-nav-link
+                class="inline-flex min-h-11 items-center text-sm font-medium text-ink/60 transition-colors duration-200 hover:text-ink aria-[current=true]:text-ink"
               >
                 {item.label}
               </a>
@@ -69,36 +41,11 @@ import Container from "@/components/ui/Container.astro";
       </ul>
     </nav>
 
-    <!-- Contact CTA -->
     <a
       href="#contact"
-      class="
-        group
-        inline-flex
-        min-h-11
-        items-center
-        justify-self-end
-        gap-2
-        whitespace-nowrap
-        text-sm
-        font-semibold
-        text-white
-        transition-colors
-        duration-300
-        hover:text-brand-300
-        md:text-base
-      "
+      class="inline-flex min-h-10 items-center justify-self-end rounded-full bg-ink px-5 text-sm font-medium text-white transition-colors duration-200 hover:bg-brand-600"
     >
-      <span>
-        Let's talk
-      </span>
-
-      <span
-        class="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-        aria-hidden="true"
-      >
-        ↗
-      </span>
+      Get in touch
     </a>
   </Container>
 </header>

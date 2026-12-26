@@ -1,63 +1,145 @@
 ---
 import Container from "@/components/ui/Container.astro";
-import StackVisual from "@/components/visuals/StackVisual.astro";
+
+const addOns = [
+  { label: "HubSpot sync", note: "CRM always current" },
+  { label: "Power BI", note: "Team dashboards" },
+  { label: "Custom apps", note: "Internal tools" },
+];
 ---
 
-<section
-  class="relative min-h-[210svh]"
-  data-motion-scene="hero"
->
+<section class="relative overflow-hidden">
+  <!-- Soft, quiet colour wash -->
   <div
-    class="sticky top-0 flex min-h-svh overflow-hidden"
-    data-hero-sticky
+    class="pointer-events-none absolute inset-0"
+    aria-hidden="true"
+    style="background: radial-gradient(ellipse 60% 55% at 85% 20%, rgb(7 95 247 / 0.08), transparent 70%);"
   >
-    <StackVisual />
+  </div>
 
-    <Container
-      class="relative z-10 flex min-h-svh flex-col justify-between pb-8 pt-[calc(var(--site-header-height)_+_3rem)] md:pb-12"
-    >
-      <div>
-        <p
-          class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-300 md:text-sm"
-          data-hero-eyebrow
-        >
-          Data. Technology. Digital products.
-        </p>
-      </div>
+  <Container
+    class="relative grid gap-16 pb-24 pt-[calc(var(--site-header-height)+4rem)] md:pb-32 md:pt-[calc(var(--site-header-height)+6rem)] lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12 lg:pb-40"
+  >
+    <div>
+      <p
+        class="mb-6 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/60 px-3.5 py-1.5 text-xs font-medium text-ink/70"
+        data-reveal
+      >
+        <span
+          class="size-1.5 rounded-full bg-brand-600 [animation:pulse-dot_2.4s_ease-in-out_infinite]"
+          aria-hidden="true"></span>
+        Azure-native data warehouse
+      </p>
 
-      <div class="relative">
-        <h1
-          class="max-w-[90rem] text-[clamp(4rem,10vw,10rem)] font-medium leading-[0.82] tracking-[-0.065em]"
-          data-hero-title
-        >
-          Technology built
+      <h1
+        class="max-w-3xl text-[clamp(2.75rem,6vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.04em]"
+        data-reveal
+        style="--reveal-index: 1"
+      >
+        All your data.
+        <span class="text-ink/40">One reliable foundation.</span>
+      </h1>
 
-          <span
-            class="block text-white/55"
-            data-hero-title-muted
-          >
-            for better work.
-          </span>
-        </h1>
-      </div>
+      <p
+        class="mt-7 max-w-xl text-lg leading-relaxed text-ink/65 md:text-xl"
+        data-reveal
+        style="--reveal-index: 2"
+      >
+        The Solution brings your Emprising data into a single Azure data
+        warehouse, ready for analytics. Then connect HubSpot, Power BI and
+        custom apps as you grow.
+      </p>
 
       <div
-        class="flex items-end justify-between gap-8"
-        data-hero-footer
+        class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4"
+        data-reveal
+        style="--reveal-index: 3"
       >
-        <p
-          class="max-w-sm text-sm leading-relaxed text-white/60 sm:text-base"
+        <a
+          href="#contact"
+          class="inline-flex min-h-12 items-center rounded-full bg-ink px-7 text-[0.95rem] font-medium text-white transition-colors duration-200 hover:bg-brand-600"
         >
-          Connecting data, systems and teams through purposeful technology.
+          Talk to us
+        </a>
+
+        <a
+          href="#how-it-works"
+          class="group inline-flex min-h-12 items-center gap-2 text-[0.95rem] font-medium text-ink/80 transition-colors hover:text-ink"
+        >
+          See how it works
+          <span
+            class="transition-transform duration-200 group-hover:translate-y-0.5"
+            aria-hidden="true">↓</span
+          >
+        </a>
+      </div>
+    </div>
+
+    <!-- Product panel: data in -> warehouse -> add-ons -->
+    <div
+      class="relative"
+      data-reveal
+      style="--reveal-index: 3"
+      aria-hidden="true"
+    >
+      <div
+        class="rounded-2xl border border-ink/10 bg-white p-6 shadow-[0_30px_80px_-30px_rgb(0_17_38/0.25)] md:p-8"
+      >
+        <!-- 1. Source -->
+        <div class="flex items-center justify-between rounded-xl border border-brand-600/20 bg-brand-600/[0.06] px-5 py-4">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-[0.14em] text-ink/45">
+              Your data
+            </p>
+            <p class="mt-1 font-semibold">Emprising</p>
+          </div>
+          <span class="rounded-full bg-brand-600/10 px-2.5 py-1 text-xs font-medium text-brand-600">
+            Included
+          </span>
+        </div>
+
+        <div class="flex justify-center text-ink">
+          <div class="flow-line flow-line--vertical"></div>
+        </div>
+
+        <!-- 2. Warehouse -->
+        <div class="rounded-xl bg-ink px-5 py-5 text-white">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-medium uppercase tracking-[0.14em] text-white/55">
+              The Solution
+            </p>
+            <span class="rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium">
+              Included
+            </span>
+          </div>
+          <p class="mt-2 text-xl font-semibold tracking-[-0.02em]">
+            Azure data warehouse
+          </p>
+          <p class="mt-1 text-sm text-white/60">
+            Unified, modelled and ready for analytics
+          </p>
+        </div>
+
+        <div class="flex justify-center text-ink">
+          <div class="flow-line flow-line--vertical"></div>
+        </div>
+
+        <!-- 3. Add-ons -->
+        <p class="mb-3 mt-3 text-xs font-medium uppercase tracking-[0.14em] text-ink/45">
+          Optional add-ons
         </p>
 
-        <p
-          class="hidden text-xs uppercase tracking-[0.2em] text-white/40 sm:block"
-          data-scroll-label
-        >
-          Scroll to explore ↓
-        </p>
+        <div class="grid grid-cols-3 gap-2.5">
+          {
+            addOns.map((addOn) => (
+              <div class="rounded-xl border border-dashed border-ink/25 px-3.5 py-3.5">
+                <p class="text-sm font-semibold leading-tight">{addOn.label}</p>
+                <p class="mt-1 text-xs leading-snug text-ink/55">{addOn.note}</p>
+              </div>
+            ))
+          }
+        </div>
       </div>
-    </Container>
-  </div>
+    </div>
+  </Container>
 </section>

@@ -1,0 +1,59 @@
+---
+import { visibleTestimonials } from "@/data/testimonials";
+
+import Container from "@/components/ui/Container.astro";
+---
+
+{
+  visibleTestimonials.length > 0 && (
+    <section id="testimonials" class="border-t border-ink/10">
+      <Container class="py-24 md:py-32 lg:py-40">
+        <header class="max-w-2xl" data-reveal>
+          <p class="mb-5 text-sm font-medium text-brand-600">In their words</p>
+
+          <h2 class="text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
+            Trusted by teams who use it every day.
+          </h2>
+        </header>
+
+        <div class="mt-14 grid gap-5 md:mt-20 md:grid-cols-3">
+          {visibleTestimonials.map((testimonial, index) => (
+            <figure
+              class="flex flex-col justify-between rounded-2xl border border-ink/10 bg-white/60 p-7 md:p-8"
+              data-reveal
+              style={`--reveal-index: ${index}`}
+            >
+              <div>
+                <div class="flex items-start justify-between">
+                  <span
+                    class="text-5xl font-semibold leading-none text-brand-600/30"
+                    aria-hidden="true"
+                  >
+                    “
+                  </span>
+
+                  {testimonial.placeholder && (
+                    <span class="rounded-full border border-dashed border-ink/25 px-2.5 py-1 text-xs font-medium text-ink/50">
+                      Placeholder · dev only
+                    </span>
+                  )}
+                </div>
+
+                <blockquote class="mt-4 text-lg leading-relaxed tracking-[-0.01em] text-ink/80">
+                  {testimonial.quote}
+                </blockquote>
+              </div>
+
+              <figcaption class="mt-10 border-t border-ink/10 pt-5">
+                <p class="font-semibold">{testimonial.name}</p>
+                <p class="mt-0.5 text-sm text-ink/55">
+                  {testimonial.role}, {testimonial.organisation}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </Container>
+    </section>
+  )
+}

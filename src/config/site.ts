@@ -1,7 +1,7 @@
 export const name = "The Moose Stack";
 
 export const description =
-  "We build data platforms, automation and digital products that connect systems, simplify workflows and turn data into meaningful experiences.";
+  "The Solution: an Azure-native data warehouse that brings your Emprising data together for analytics, with optional HubSpot sync, Power BI dashboards and custom internal apps.";
 
 export const url = "https://themoosestack.com";
 
@@ -10,16 +10,8 @@ export const contact = {
 } as const;
 
 export const navigation = [
-  {
-    label: "What we build",
-    href: "#services",
-  },
-  {
-    label: "Our approach",
-    href: "#story",
-  },
-  {
-    label: "For affiliates",
-    href: "#affiliates",
-  },
+  { label: "The Solution", href: "#solution" },
+  { label: "How it works", href: "#how-it-works" },
+  { label: "Add-ons", href: "#add-ons" },
+  { label: "Why us", href: "#why" },
 ] as const;
