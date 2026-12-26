@@ -1,8 +1,11 @@
 name: CI
 
 on:
-  push:
+  # PRs are checked before merging; main is checked after merging, which
+  # also produces the verified artifact that cd.yml deploys.
   pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
