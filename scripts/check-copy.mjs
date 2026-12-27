@@ -1,12 +1,12 @@
 // Copy guard: checks punctuation consistency and that every language has the same structure.
-//   - Paragraph keys (`*Text`, `description`, `quote`) must end with a full stop.
+//   - Paragraph keys (`*Text`, `description`, `text`) must end with a full stop.
 //   - Every other string (headings, labels, buttons) must not.
 import { en } from "../src/i18n/en.ts";
 import { nl } from "../src/i18n/nl.ts";
 
 const errors = [];
-const isParagraph = (key) => /Text$/.test(key) || key === "description" || key === "quote";
-const ignored = new Set(["lang", "ogLocale", "href"]);
+const isParagraph = (key) => /Text$/.test(key) || key === "description" || key === "text";
+const ignored = new Set(["lang", "ogLocale", "href", "titleLead", "titleTrail"]);
 
 function walk(value, path, key, onString, other) {
   if (typeof value === "string") return onString(path, key, value);

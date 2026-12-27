@@ -16,7 +16,7 @@ const t = getDictionary(Astro.url);
   </div>
 
   <Container
-    class="relative grid gap-16 pb-24 pt-[calc(var(--site-header-height)+4rem)] md:pb-32 md:pt-[calc(var(--site-header-height)+6rem)] lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12 lg:pb-40"
+    class="relative grid gap-16 pb-16 pt-[calc(var(--site-header-height)+3rem)] md:pb-24 md:pt-[calc(var(--site-header-height)+4rem)] lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12 lg:pb-28"
   >
     <div>
       <p
@@ -39,7 +39,7 @@ const t = getDictionary(Astro.url);
       </h1>
 
       <p
-        class="mt-7 max-w-xl text-lg leading-relaxed text-ink/65 md:text-xl"
+        class="mt-7 max-w-xl text-lg leading-relaxed text-ink/72 md:text-xl"
         data-reveal
         style="--reveal-index: 2"
       >
@@ -59,7 +59,7 @@ const t = getDictionary(Astro.url);
         </a>
 
         <a
-          href="#how-it-works"
+          href="#platform"
           class="group inline-flex min-h-12 items-center gap-2 text-[0.95rem] font-medium text-ink/80 transition-colors hover:text-ink"
         >
           {t.hero.secondaryCta}
@@ -71,7 +71,7 @@ const t = getDictionary(Astro.url);
       </div>
     </div>
 
-    <!-- Product panel: data in -> warehouse -> add-ons -->
+    <!-- Product panel: data in -> platform -> capabilities -->
     <div
       class="relative"
       data-reveal
@@ -81,56 +81,47 @@ const t = getDictionary(Astro.url);
       <div
         class="rounded-2xl border border-ink/10 bg-white p-6 shadow-[0_30px_80px_-30px_rgb(0_17_38/0.25)] md:p-8"
       >
-        <!-- 1. Source -->
-        <div class="flex items-center justify-between rounded-xl border border-brand-600/20 bg-brand-600/[0.06] px-5 py-4">
-          <div>
-            <p class="text-xs font-medium uppercase tracking-[0.14em] text-ink/45">
-              {t.hero.panel.yourData}
-            </p>
-            <p class="mt-1 font-semibold">{t.hero.panel.source}</p>
-          </div>
-          <span class="rounded-full bg-brand-600/10 px-2.5 py-1 text-xs font-medium text-brand-600">
-            {t.common.included}
-          </span>
-        </div>
-
-        <div class="flex justify-center text-ink">
-          <div class="flow-line flow-line--vertical"></div>
-        </div>
-
-        <!-- 2. Warehouse -->
-        <div class="rounded-xl bg-ink px-5 py-5 text-white">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-medium uppercase tracking-[0.14em] text-white/55">
-              {t.hero.panel.solution}
-            </p>
-            <span class="rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium">
-              {t.common.included}
-            </span>
-          </div>
-          <p class="mt-2 text-xl font-semibold tracking-[-0.02em]">
-            {t.hero.panel.warehouse}
-          </p>
-          <p class="mt-1 text-sm text-white/60">
-            {t.hero.panel.warehouseNote}
-          </p>
-        </div>
-
-        <div class="flex justify-center text-ink">
-          <div class="flow-line flow-line--vertical"></div>
-        </div>
-
-        <!-- 3. Add-ons -->
-        <p class="mb-3 mt-3 text-xs font-medium uppercase tracking-[0.14em] text-ink/45">
-          {t.hero.panel.optionalAddOns}
+        <p class="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-ink/55">
+          {t.hero.panel.sourcesLabel}
         </p>
-
         <div class="grid grid-cols-3 gap-2.5">
           {
-            t.hero.panel.addOns.map((addOn) => (
-              <div class="rounded-xl border border-dashed border-ink/25 px-3.5 py-3.5">
-                <p class="text-sm font-semibold leading-tight">{addOn.label}</p>
-                <p class="mt-1 text-xs leading-snug text-ink/55">{addOn.note}</p>
+            t.hero.panel.sources.map((source) => (
+              <div class="rounded-xl border border-brand-600/20 bg-brand-600/[0.06] px-3 py-3.5 text-center text-sm font-semibold leading-tight">
+                {source}
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="flex justify-center text-ink">
+          <div class="flow-line flow-line--vertical"></div>
+        </div>
+
+        <div class="rounded-xl bg-ink px-5 py-5 text-white">
+          <p class="text-xs font-medium uppercase tracking-[0.14em] text-white/70">
+            {t.hero.panel.platform}
+          </p>
+          <p class="mt-2 text-xl font-semibold tracking-[-0.02em]">
+            {t.hero.panel.platformName}
+          </p>
+          <p class="mt-1 text-sm text-white/75">
+            {t.hero.panel.platformNote}
+          </p>
+        </div>
+
+        <div class="flex justify-center text-ink">
+          <div class="flow-line flow-line--vertical"></div>
+        </div>
+
+        <p class="mb-3 mt-3 text-xs font-medium uppercase tracking-[0.14em] text-ink/55">
+          {t.hero.panel.capabilitiesLabel}
+        </p>
+        <div class="grid grid-cols-3 gap-2.5">
+          {
+            t.hero.panel.capabilities.map((label) => (
+              <div class="rounded-xl border border-ink/15 px-3 py-3.5 text-center text-sm font-semibold leading-tight">
+                {label}
               </div>
             ))
           }

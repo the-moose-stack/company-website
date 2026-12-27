@@ -1,0 +1,27 @@
+---
+import { getDictionary } from "@/i18n";
+
+import Container from "@/components/ui/Container.astro";
+
+const t = getDictionary(Astro.url);
+---
+
+<section id="about" class="border-t border-ink/10">
+  <Container class="py-20 md:py-24 lg:py-28">
+    <div class="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <header data-reveal>
+        <p class="mb-5 text-sm font-medium text-brand-600">{t.about.eyebrow}</p>
+
+        <h2
+          class="text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
+        >
+          {t.about.title}
+        </h2>
+      </header>
+
+      <div class="max-w-xl space-y-5 text-lg leading-relaxed text-ink/70" data-reveal>
+        {t.about.paragraphs.map((paragraph) => <p>{paragraph.text}</p>)}
+      </div>
+    </div>
+  </Container>
+</section>

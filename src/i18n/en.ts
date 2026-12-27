@@ -3,8 +3,12 @@
  *
  * Punctuation rule (enforced by scripts/check-copy.mjs):
  *  - Headings, labels, buttons and other short phrases: no full stop.
- *  - Paragraphs and descriptions (keys ending in `Text`, `description`,
- *    `quote`): always end with a full stop.
+ *  - Paragraphs and descriptions (keys ending in `Text`, `description`):
+ *    always end with a full stop.
+ *
+ * Positioning rule: the public site stays product-led and never names the
+ * affiliate organisation or the specific source and CRM systems. Share those
+ * details in direct conversations instead.
  */
 
 export interface Feature {
@@ -21,22 +25,13 @@ export interface Node {
   addOn?: boolean;
 }
 
-export interface Testimonial {
-  quote: string;
-  name: string;
-  role: string;
-  organisation: string;
-  /** Placeholders render in the dev server only, never in a production build. */
-  placeholder?: boolean;
-}
-
 export const en = {
   meta: {
     lang: "en",
     ogLocale: "en_GB",
-    titleSuffix: "The Solution",
+    titleSuffix: "Azure-native data platform",
     description:
-      "The Solution: an Azure-native data warehouse that brings your Emprising data together for analytics, with optional HubSpot sync, Power BI dashboards and custom internal apps.",
+      "Bring fragmented data together, reduce manual work and give your teams a reliable foundation for reporting, automation and smarter decisions.",
   },
   common: {
     skipToContent: "Skip to content",
@@ -48,178 +43,196 @@ export const en = {
     backToTop: "Back to top",
   },
   navigation: [
-    { label: "The Solution", href: "#solution" },
+    { label: "The Platform", href: "#platform" },
     { label: "How it works", href: "#how-it-works" },
     { label: "Add-ons", href: "#add-ons" },
     { label: "Why us", href: "#why" },
+    { label: "About us", href: "#about" },
   ],
   header: { cta: "Get in touch" },
   hero: {
-    badge: "Azure-native data warehouse",
-    titleLead: "All your data,",
-    titleTrail: "one reliable foundation",
+    badge: "Azure-native data platform",
+    titleLead: "All your data.",
+    titleTrail: "One reliable foundation.",
     introText:
-      "The Solution brings your Emprising data into a single Azure data warehouse, ready for analytics. Then connect HubSpot, Power BI and custom apps as you grow.",
-    primaryCta: "Talk to us",
-    secondaryCta: "See how it works",
+      "Bring fragmented data together, reduce manual work and give your teams a reliable foundation for reporting, automation and smarter decisions.",
+    primaryCta: "Get in touch",
+    secondaryCta: "Explore the platform",
     panel: {
-      yourData: "Your data",
-      source: "Emprising",
-      solution: "The Solution",
-      warehouse: "Azure data warehouse",
-      warehouseNote: "Unified, modelled and ready for analytics",
-      optionalAddOns: "Optional add-ons",
-      addOns: [
-        { label: "HubSpot sync", note: "CRM always current" },
-        { label: "Power BI", note: "Team dashboards" },
-        { label: "Custom apps", note: "Internal tools" },
-      ],
+      sourcesLabel: "Your data",
+      sources: ["Business systems", "Operational data", "External sources"],
+      platform: "The Moose Stack",
+      platformName: "Data Platform",
+      platformNote: "Unified, reliable, analytics-ready data",
+      capabilitiesLabel: "Connected capabilities",
+      capabilities: ["Analytics", "Automation", "Applications"],
     },
   },
-  solution: {
-    eyebrow: "The Solution",
-    title: "A warehouse built for your data",
+  benefits: {
+    eyebrow: "Business benefits",
+    title: "Your data should work for you",
     introText:
-      "At the core is an Azure-native data warehouse that ingests your Emprising data and makes it ready for analysis. Everything else is optional.",
+      "When data is scattered across systems, spreadsheets and manual processes, getting a reliable picture of your business becomes unnecessarily difficult. We help bring that complexity under control.",
     features: [
       {
-        title: "Azure-native warehouse",
+        title: "Connected data",
         description:
-          "Built on Microsoft Azure, so it fits the cloud environment and security practices you already trust, and can be aligned to standards like ISO 27001.",
+          "Bring information from different systems together in one consistent and accessible foundation.",
       },
       {
-        title: "Emprising data, ingested",
+        title: "Less manual work",
         description:
-          "Your Emprising data is loaded, structured and kept up to date automatically, with no manual exports.",
+          "Reduce the time your teams spend exporting, combining and reconciling data.",
       },
       {
-        title: "Ready for analytics",
+        title: "Reliable reporting",
         description:
-          "Clean, modelled data that analysts and downstream tools can use straight away.",
+          "Work from a shared source of data instead of competing spreadsheets and inconsistent reports.",
       },
       {
-        title: "A foundation that grows",
+        title: "Room to grow",
         description:
-          "Add more sources and capabilities over time without rebuilding what you already have.",
+          "Extend your data and analytics capabilities without introducing unnecessary complexity.",
+      },
+    ] satisfies Feature[],
+  },
+  platform: {
+    eyebrow: "The Platform",
+    title: "A foundation built to grow with you",
+    introText:
+      "At the core of our offering is a modular, Azure-native data platform. It brings your data together, makes it ready for analysis and provides a foundation for future integrations, automation and applications.",
+    features: [
+      {
+        title: "Azure-native infrastructure",
+        description:
+          "Built on Microsoft Azure and designed to fit your organisation’s cloud environment and security requirements.",
+      },
+      {
+        title: "Connected data sources",
+        description:
+          "Bring your agreed data sources together through reliable and repeatable ingestion processes.",
+      },
+      {
+        title: "Analytics-ready data",
+        description:
+          "Structured, modelled and validated data that provides a consistent foundation for reporting and downstream applications.",
+      },
+      {
+        title: "Modular by design",
+        description:
+          "Start with the capabilities you need today and extend your platform as your organisation evolves.",
       },
     ] satisfies Feature[],
   },
   howItWorks: {
     eyebrow: "How it works",
-    title: "From many sources to one clear picture",
+    title: "From disconnected data to connected capabilities",
     introText:
-      "Data flows into the warehouse, then out to the people and tools that need it.",
-    sourcesLabel: "Sources",
-    outputsLabel: "What you get",
-    solution: "The Solution",
-    warehouse: "Azure data warehouse",
-    warehouseNote: "Unified, modelled, current",
+      "Your data flows into a central platform, where it is structured and prepared for the people, processes and applications that depend on it.",
+    sourcesLabel: "Data sources",
+    outputsLabel: "Connected capabilities",
+    solution: "The Moose Stack",
+    warehouse: "Data Platform",
+    warehouseNote: "Integration · Transformation · Modelling · Quality",
     legendText:
-      "Solid items are included in the core Solution. Dashed items are optional add-ons.",
+      "Solid items are included in the platform. Dashed items are optional add-ons. Additional integrations and capabilities can be introduced as your requirements evolve.",
     sources: [
-      { label: "Emprising" },
-      { label: "Licensee", addOn: true },
-      { label: "HubSpot & other CRMs", addOn: true },
+      { label: "Business systems" },
+      { label: "Operational data" },
+      { label: "External data sources" },
     ] satisfies Node[],
     outputs: [
-      { label: "Analytics & reporting" },
-      { label: "Power BI dashboards", addOn: true },
-      { label: "HubSpot sync", addOn: true },
-      { label: "Custom internal apps", addOn: true },
+      { label: "Analytics-ready data" },
+      { label: "Business intelligence", addOn: true },
+      { label: "System automation", addOn: true },
+      { label: "Custom applications", addOn: true },
     ] satisfies Node[],
   },
   addOns: {
     eyebrow: "Add-ons",
-    title: "Extend it when you're ready",
+    title: "Extend your capabilities when you’re ready",
     introText:
-      "Each add-on builds on the same warehouse, so there is nothing to rebuild and nothing to migrate.",
+      "Our modular approach allows you to build on the same data foundation, adding new capabilities without having to start from scratch.",
     items: [
       {
-        title: "Licensee & HubSpot sync",
+        title: "System integrations & automation",
         description:
-          "Ingest Licensee data and keep HubSpot automatically up to date with the latest tickets, deals and activity.",
-        detail: "Licensee → Warehouse → HubSpot",
+          "Connect business systems, streamline data exchanges and reduce repetitive manual processes through tailored integrations.",
+        detail: "Systems → Platform → Systems",
       },
       {
-        title: "Power BI dashboards",
+        title: "Business intelligence & reporting",
         description:
-          "Department-specific dashboards on top of the warehouse, giving each team the insight they need for internal use.",
-        detail: "Warehouse → Power BI",
+          "Give your teams meaningful insights through dashboards and reporting solutions built on reliable, consistent data.",
+        detail: "Platform → Dashboards",
       },
       {
-        title: "Custom internal apps",
+        title: "Custom business applications",
         description:
-          "Tailored applications that put your data to work in the way your teams actually operate.",
-        detail: "Warehouse → Your app",
+          "Turn your data into practical tools that fit the way your teams actually work.",
+        detail: "Platform → Your application",
       },
     ] satisfies AddOn[],
   },
   why: {
     eyebrow: "Why us",
-    title: "Built for teams that need to move",
+    title: "Built for the way your business evolves",
     principles: [
       {
-        title: "One source of truth",
+        title: "A reusable foundation",
         description:
-          "Every team works from the same, current data instead of competing spreadsheets and exports.",
+          "Build on an established data platform rather than starting from scratch with every new requirement.",
       },
       {
-        title: "Start with the core",
+        title: "Practical solutions",
         description:
-          "Begin with the warehouse and Emprising data. Add integrations, dashboards and apps when you are ready.",
+          "We focus on solving real operational challenges, not introducing technology for its own sake.",
       },
       {
-        title: "Shared foundations, local flexibility",
+        title: "Flexibility without unnecessary complexity",
         description:
-          "Affiliates share a proven platform while keeping the freedom to work the way their market needs.",
+          "Combine a consistent technical foundation with the flexibility to accommodate your organisation’s specific requirements.",
       },
       {
-        title: "Security that meets your standards",
+        title: "Designed for the long term",
         description:
-          "The Solution can be tailored to your security and compliance requirements, including ISO 27001, with access controls and audit trails to match.",
+          "Maintainability, reliability and extensibility are considered from the outset, so your platform can continue to evolve with your business.",
       },
     ] satisfies Feature[],
   },
-  testimonials: {
-    eyebrow: "In their words",
-    title: "Trusted by teams who use it every day",
-    placeholderBadge: "Placeholder · dev only",
-    /*
-     * Replace the placeholders with approved quotes and remove the
-     * `placeholder: true` flag. Do not name the affiliate programme itself;
-     * use the market or organisation name only.
-     */
-    items: [
+  security: {
+    eyebrow: "Security & governance",
+    title: "Your data deserves a solid foundation",
+    bodyText:
+      "Security and governance are integral to the way we design data platforms. We work with you to align the solution with your organisation’s requirements, from access management and data processing to monitoring and operational oversight.",
+    points: [
+      { label: "Azure-native infrastructure" },
+      { label: "Controlled access" },
+      { label: "Data quality and monitoring" },
+      { label: "Maintainable data processes" },
+    ],
+  },
+  about: {
+    eyebrow: "About us",
+    title: "Technology grounded in practical experience",
+    paragraphs: [
       {
-        quote:
-          "Add an approved testimonial here about how The Solution changed the way your team works with data.",
-        name: "Full name",
-        role: "Role",
-        organisation: "Organisation, market",
-        placeholder: true,
+        text: "The Moose Stack is a specialist data and technology company based in the Netherlands.",
       },
       {
-        quote:
-          "Add a second approved testimonial here, ideally about an add-on such as the HubSpot sync or Power BI dashboards.",
-        name: "Full name",
-        role: "Role",
-        organisation: "Organisation, market",
-        placeholder: true,
+        text: "We combine expertise in data engineering, cloud architecture, analytics and application development to help organisations make better use of their data.",
       },
       {
-        quote:
-          "Add a third approved testimonial here, for example about working with The Moose Stack.",
-        name: "Full name",
-        role: "Role",
-        organisation: "Organisation, market",
-        placeholder: true,
+        text: "We believe good technology should simplify the way organisations work. Our approach combines a reusable technical foundation with solutions tailored to the needs of each organisation.",
       },
-    ] satisfies Testimonial[],
+    ],
   },
   contact: {
-    title: "Ready to bring your data together?",
+    title: "Let’s make your data work better",
     bodyText:
-      "Tell us about your current setup and analytics needs, and together we’ll shape a solution that works for your team. Whether you have a clear vision or are simply exploring your options, we’d love to hear from you.",
+      "Tell us about your current setup and the challenges your team is facing. Together, we can explore where a more connected data environment could make a difference.",
+    closingText:
+      "Whether you have a clear vision or are simply exploring your options, we’d love to hear from you.",
   },
 };
 

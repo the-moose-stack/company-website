@@ -1,0 +1,86 @@
+---
+import Container from "@/components/ui/Container.astro";
+
+type Icon = "layers" | "clock" | "chart" | "network";
+
+const paths: Record<Icon, string> = {
+  layers:
+    '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  chart: '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+  network:
+    '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
+};
+
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  introText: string;
+  features: { title: string; description: string }[];
+  bordered?: boolean;
+  icons?: Icon[];
+}
+
+const { id, eyebrow, title, introText, features, bordered = true, icons } = Astro.props;
+---
+
+<section id={id} class:list={[bordered && "border-t border-ink/10"]}>
+  <Container class="py-20 md:py-24 lg:py-28">
+    <div class="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <header class="lg:sticky lg:top-32 lg:self-start" data-reveal>
+        <p class="mb-5 text-sm font-medium text-brand-600">{eyebrow}</p>
+
+        <h2
+          class="text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
+        >
+          {title}
+        </h2>
+
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-ink/72">
+          {introText}
+        </p>
+      </header>
+
+      <ul class="grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2">
+        {
+          features.map((feature, index) => (
+            <li
+              class="bg-paper p-7 transition-colors duration-300 hover:bg-white md:p-9"
+              data-reveal
+              style={`--reveal-index: ${index}`}
+            >
+              <span
+                class="mb-8 flex size-10 items-center justify-center rounded-full bg-brand-600/10 text-xs font-semibold text-brand-600"
+                aria-hidden="true"
+              >
+                {icons ? (
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    set:html={paths[icons[index]]}
+                  />
+                ) : (
+                  index + 1
+                )}
+              </span>
+
+              <h3 class="text-xl font-semibold tracking-[-0.02em]">
+                {feature.title}
+              </h3>
+
+              <p class="mt-3 leading-relaxed text-ink/70">
+                {feature.description}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Container>
+</section>
