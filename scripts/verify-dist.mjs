@@ -14,7 +14,7 @@ async function* walk(dir) {
   }
 }
 
-for (const file of ["index.html", "en/index.html", "nl/index.html", "404.html", "CNAME", "robots.txt", "favicon.png", "apple-touch-icon.png"]) {
+for (const file of ["index.html", "en/index.html", "nl/index.html", "404.html", "CNAME", "robots.txt", "sitemap-index.xml", "og-image.png", "favicon.png", "apple-touch-icon.png"]) {
   try {
     await access(join(DIST, file));
   } catch {
