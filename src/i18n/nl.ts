@@ -38,7 +38,7 @@ export const nl: Dictionary = {
     titleLead: "Al je data.",
     titleTrail: "Eén betrouwbare basis.",
     introText:
-      "Breng versnipperde data samen, verminder handmatig werk en geef uw teams een betrouwbaar fundament voor rapportage, automatisering en betere beslissingen.",
+      "Wij richten een centraal datawarehouse in en beheren dit, afgestemd op jouw organisatie. Zo kun je je data inzetten voor rapportages, automatisering en maatwerkapplicaties.",
     primaryCta: "Neem contact op",
     secondaryCta: "Ontdek het platform",
     panel: {

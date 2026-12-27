@@ -4,6 +4,17 @@ import { getDictionary } from "@/i18n";
 import Container from "@/components/ui/Container.astro";
 
 const t = getDictionary(Astro.url);
+
+const sourceIcons = [
+  '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
+  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>',
+];
+const capabilityIcons = [
+  '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+  '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h4a2 2 0 0 1 2 2v7"/>',
+  '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>',
+];
 ---
 
 <section class="relative overflow-hidden">
@@ -20,12 +31,10 @@ const t = getDictionary(Astro.url);
   >
     <div>
       <p
-        class="mb-6 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/60 px-3.5 py-1.5 text-xs font-medium text-ink/70"
+        class="mb-6 inline-flex items-center gap-2 text-sm font-medium text-brand-600"
         data-reveal
       >
-        <span
-          class="size-1.5 rounded-full bg-brand-600 [animation:pulse-dot_2.4s_ease-in-out_infinite]"
-          aria-hidden="true"></span>
+        <span class="size-1.5 rounded-full bg-brand-600" aria-hidden="true"></span>
         {t.hero.badge}
       </p>
 
@@ -81,13 +90,14 @@ const t = getDictionary(Astro.url);
       <div
         class="rounded-2xl border border-ink/10 bg-white p-6 shadow-[0_30px_80px_-30px_rgb(0_17_38/0.25)] md:p-8"
       >
-        <p class="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-ink/55">
+        <p class="mb-3 text-center text-xs font-medium uppercase tracking-[0.14em] text-ink/55">
           {t.hero.panel.sourcesLabel}
         </p>
         <div class="grid grid-cols-3 gap-2.5">
           {
-            t.hero.panel.sources.map((source) => (
-              <div class="rounded-xl border border-brand-600/20 bg-brand-600/[0.06] px-3 py-3.5 text-center text-sm font-semibold leading-tight">
+            t.hero.panel.sources.map((source, index) => (
+              <div class="flex flex-col items-center gap-2 rounded-xl border border-brand-600/20 bg-brand-600/[0.06] px-3 py-3.5 text-center text-sm font-semibold leading-tight">
+                <svg viewBox="0 0 24 24" class="size-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={sourceIcons[index]} />
                 {source}
               </div>
             ))
@@ -98,7 +108,7 @@ const t = getDictionary(Astro.url);
           <div class="flow-line flow-line--vertical"></div>
         </div>
 
-        <div class="rounded-xl bg-ink px-5 py-5 text-white">
+        <div class="rounded-xl bg-ink px-5 py-5 text-center text-white">
           <p class="text-xs font-medium uppercase tracking-[0.14em] text-white/70">
             {t.hero.panel.platform}
           </p>
@@ -114,13 +124,14 @@ const t = getDictionary(Astro.url);
           <div class="flow-line flow-line--vertical"></div>
         </div>
 
-        <p class="mb-3 mt-3 text-xs font-medium uppercase tracking-[0.14em] text-ink/55">
+        <p class="mb-3 mt-3 text-center text-xs font-medium uppercase tracking-[0.14em] text-ink/55">
           {t.hero.panel.capabilitiesLabel}
         </p>
         <div class="grid grid-cols-3 gap-2.5">
           {
-            t.hero.panel.capabilities.map((label) => (
-              <div class="rounded-xl border border-ink/15 px-3 py-3.5 text-center text-sm font-semibold leading-tight">
+            t.hero.panel.capabilities.map((label, index) => (
+              <div class="flex flex-col items-center gap-2 rounded-xl border border-ink/15 px-3 py-3.5 text-center text-sm font-semibold leading-tight">
+                <svg viewBox="0 0 24 24" class="size-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={capabilityIcons[index]} />
                 {label}
               </div>
             ))

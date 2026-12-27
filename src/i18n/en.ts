@@ -55,7 +55,7 @@ export const en = {
     titleLead: "All your data.",
     titleTrail: "One reliable foundation.",
     introText:
-      "Bring fragmented data together, reduce manual work and give your teams a reliable foundation for reporting, automation and smarter decisions.",
+      "We implement and manage a central data warehouse tailored to your organisation, making your data available for reporting, automation and custom applications.",
     primaryCta: "Get in touch",
     secondaryCta: "Explore the platform",
     panel: {
