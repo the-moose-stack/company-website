@@ -93,9 +93,9 @@ export const nl: Dictionary = {
     ],
     outputTitle: "Data klaar voor analyse",
     outputText: "Beschikbaar voor geautoriseerde gebruikers en applicaties.",
-    hostingTitle: "Azure, voor je ingericht",
+    hostingTitle: "Beheerde Azure-infrastructuur",
     hostingText:
-      "Wij richten de Azure-omgeving voor je in, zodat je geen bestaand Azure-platform nodig hebt en je data onder controle van jouw organisatie blijft.",
+      "Wij richten de Azure-infrastructuur in en beheren deze, zodat ons dataplatform kan draaien. Een bestaande Azure-omgeving is niet nodig.",
     securityTitle: "Beveiliging en governance",
     securityText:
       "Ingericht op basis van de beveiligingseisen van jouw organisatie, met beheerde toegangsrechten en operationele monitoring.",

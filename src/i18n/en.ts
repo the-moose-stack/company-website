@@ -106,9 +106,9 @@ export const en = {
     ],
     outputTitle: "Analytics-ready data",
     outputText: "Available to authorised teams and tools.",
-    hostingTitle: "Azure, set up for you",
+    hostingTitle: "Managed Azure infrastructure",
     hostingText:
-      "We set up and configure the Azure environment for you, so no existing Azure platform is needed and your data stays under your organisation’s control.",
+      "We set up and manage the Azure infrastructure required to run our data platform. No existing Azure environment is required.",
     securityTitle: "Security and governance",
     securityText:
       "Configured around your organisation’s security requirements, with controlled access and operational monitoring.",
