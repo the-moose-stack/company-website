@@ -93,6 +93,11 @@ export const en = {
       "We deploy an Azure data warehouse, connect your agreed data sources and take care of the processing and ongoing management behind it.",
     diagramLabel: "Architecture diagram",
     sourcesLabel: "Your data sources",
+    sources: [
+      { label: "Business systems" },
+      { label: "Files and spreadsheets" },
+      { label: "External sources" },
+    ],
     warehouse: "Azure data warehouse",
     core: "Core platform",
     steps: [

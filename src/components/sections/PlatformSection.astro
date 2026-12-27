@@ -10,8 +10,7 @@ const sourceIcons = [
   '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
   '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>',
 ];
-const chartIcon =
-  '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>';
+const outputIcon = '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>';
 const shieldIcon =
   '<path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>';
 const extendIcon =
@@ -39,19 +38,25 @@ const notes = [
       aria-label={t.diagramLabel}
       data-reveal
     >
-      <div class="grid items-stretch gap-4 lg:grid-cols-[11rem_3rem_1fr_3rem_12rem] lg:gap-0">
+      <div class="grid items-stretch gap-4 lg:grid-cols-[14rem_3rem_1fr_3rem_12rem] lg:gap-0">
         <!-- Sources -->
-        <div class="flex flex-col items-center justify-center gap-4 text-center">
-          <div class="flex gap-2" aria-hidden="true">
-            {
-              sourceIcons.map((icon) => (
-                <span class="flex size-11 items-center justify-center rounded-full bg-brand-600/10 text-brand-600">
-                  <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={icon} />
-                </span>
-              ))
-            }
+        <div class="flex flex-col justify-center">
+          <p class="mb-4 text-xs font-medium uppercase tracking-[0.14em] text-ink/55">
+            {t.sourcesLabel}
+          </p>
+          <div class="flex items-stretch gap-2">
+            <ul class="space-y-4">
+              {
+                t.sources.map((source, index) => (
+                  <li class="flex items-center gap-3 text-[0.95rem] font-medium leading-tight">
+                    <svg viewBox="0 0 24 24" class="size-6 shrink-0 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={sourceIcons[index]} />
+                    {source.label}
+                  </li>
+                ))
+              }
+            </ul>
+            <div class="my-3 hidden w-3 shrink-0 rounded-r-sm border-y border-r border-ink/30 lg:block" aria-hidden="true"></div>
           </div>
-          <p class="font-semibold">{t.sourcesLabel}</p>
         </div>
 
         <div class="flex items-center justify-center text-ink" aria-hidden="true">
@@ -94,8 +99,11 @@ const notes = [
 
         <!-- Output -->
         <div class="flex flex-col items-center justify-center gap-4 text-center">
-          <span class="flex size-14 items-center justify-center rounded-full bg-brand-600 text-white" aria-hidden="true">
-            <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={chartIcon} />
+          <span class="relative mb-2 mr-3 block size-16" aria-hidden="true">
+            <span class="absolute -right-3 -top-3 size-14 rounded-xl border border-brand-600/25 bg-brand-600/[0.06]"></span>
+            <span class="absolute inset-0 flex items-center justify-center rounded-xl border border-brand-600/40 bg-white text-brand-600">
+              <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={outputIcon} />
+            </span>
           </span>
           <div>
             <p class="font-semibold">{t.outputTitle}</p>

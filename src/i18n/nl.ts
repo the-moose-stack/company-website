@@ -76,6 +76,11 @@ export const nl: Dictionary = {
       "Wij richten een Azure-datawarehouse in, sluiten de overeengekomen databronnen aan en verzorgen de dataverwerking en het doorlopende beheer.",
     diagramLabel: "Architectuurdiagram",
     sourcesLabel: "Jouw databronnen",
+    sources: [
+      { label: "Bedrijfssystemen" },
+      { label: "Bestanden en spreadsheets" },
+      { label: "Externe bronnen" },
+    ],
     warehouse: "Azure-datawarehouse",
     core: "Basisplatform",
     steps: [
