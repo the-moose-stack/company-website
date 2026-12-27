@@ -1,0 +1,21 @@
+---
+import * as Site from "@/config/site";
+import { localePath } from "@/i18n";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 — {Site.name}</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+  </head>
+  <body style="font-family: system-ui, sans-serif; margin: 4rem auto; max-width: 32rem; padding: 0 1.5rem; line-height: 1.6;">
+    <h1>Page not found</h1>
+    <p><a href={localePath("en")}>Go to the English site</a>.</p>
+    <h1 lang="nl">Pagina niet gevonden</h1>
+    <p lang="nl"><a href={localePath("nl")}>Ga naar de Nederlandse site</a>.</p>
+  </body>
+</html>

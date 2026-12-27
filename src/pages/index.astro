@@ -1,21 +1,47 @@
 ---
-import AddOnsSection from "@/components/sections/AddOnsSection.astro";
-import AffiliatesSection from "@/components/sections/AffiliatesSection.astro";
-import ContactSection from "@/components/sections/ContactSection.astro";
-import HeroSection from "@/components/sections/HeroSection.astro";
-import HowItWorksSection from "@/components/sections/HowItWorksSection.astro";
-import SolutionSection from "@/components/sections/SolutionSection.astro";
-import TestimonialsSection from "@/components/sections/TestimonialsSection.astro";
+import * as Site from "@/config/site";
+import { localePath, locales } from "@/i18n";
 
-import BaseLayout from "@/layouts/BaseLayout.astro";
+const abs = (path: string) => new URL(path, Site.url).href;
 ---
 
-<BaseLayout>
-  <HeroSection />
-  <SolutionSection />
-  <HowItWorksSection />
-  <AddOnsSection />
-  <AffiliatesSection />
-  <TestimonialsSection />
-  <ContactSection />
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{Site.name}</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="canonical" href={abs(localePath("en"))} />
+    {
+      locales.map((code) => (
+        <link rel="alternate" hreflang={code} href={abs(localePath(code))} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={abs(localePath("en"))} />
+
+    <!-- Picks the visitor's language: saved choice, then device language, then English -->
+    <script is:inline>
+      (function () {
+        var target = "en";
+        try {
+          var saved = localStorage.getItem("lang");
+          if (saved === "en" || saved === "nl") target = saved;
+          else {
+            var langs = navigator.languages || [navigator.language || "en"];
+            for (var i = 0; i < langs.length; i++) {
+              var code = String(langs[i]).slice(0, 2).toLowerCase();
+              if (code === "nl" || code === "en") { target = code; break; }
+            }
+          }
+        } catch (e) {}
+        location.replace("/" + target + "/" + location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p><a href={localePath("en")}>English</a> · <a href={localePath("nl")}>Nederlands</a></p>
+    </noscript>
+  </body>
+</html>
