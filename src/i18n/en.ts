@@ -16,10 +16,6 @@ export interface Feature {
   description: string;
 }
 
-export interface AddOn extends Feature {
-  detail: string;
-}
-
 export interface Node {
   label: string;
   addOn?: boolean;
@@ -38,7 +34,6 @@ export const en = {
     home: "home",
     primaryNavigation: "Primary navigation",
     languageSwitcher: "Language",
-    addOn: "Add-on",
     included: "Included",
     backToTop: "Back to top",
   },
@@ -120,30 +115,26 @@ export const en = {
       "The platform is configured around your organisation’s cloud and security requirements, with controlled access, data quality checks and operational monitoring.",
   },
   addOns: {
-    eyebrow: "Add-ons",
-    title: "Extend your capabilities when you’re ready",
+    title: "Beyond the data warehouse",
     introText:
-      "Our modular approach allows you to build on the same data foundation, adding new capabilities without having to start from scratch.",
+      "Extend your platform with the capabilities your organisation needs.",
     items: [
       {
-        title: "System integrations & automation",
+        title: "Integrations & automation",
         description:
-          "Connect business systems, streamline data exchanges and reduce repetitive manual processes through tailored integrations.",
-        detail: "Systems → Platform → Systems",
+          "Synchronise records between systems, automate data exchanges and replace repetitive manual handovers with automated workflows.",
       },
       {
-        title: "Business intelligence & reporting",
+        title: "Business intelligence",
         description:
-          "Give your teams meaningful insights through dashboards and reporting solutions built on reliable, consistent data.",
-        detail: "Platform → Dashboards",
+          "Power BI dashboards tailored to your teams, from day-to-day performance tracking to management reporting.",
       },
       {
-        title: "Custom business applications",
+        title: "Custom applications",
         description:
-          "Turn your data into practical tools that fit the way your teams actually work.",
-        detail: "Platform → Your application",
+          "Purpose-built internal tools for business processes that are not adequately supported by standard software.",
       },
-    ] satisfies AddOn[],
+    ],
   },
   why: {
     eyebrow: "Why us",

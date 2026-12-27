@@ -21,7 +21,6 @@ export const nl: Dictionary = {
     home: "startpagina",
     primaryNavigation: "Hoofdnavigatie",
     languageSwitcher: "Taal",
-    addOn: "Add-on",
     included: "Inbegrepen",
     backToTop: "Terug naar boven",
   },
@@ -103,28 +102,24 @@ export const nl: Dictionary = {
       "Het platform wordt ingericht op basis van de cloud- en beveiligingseisen van jouw organisatie, met gereguleerde toegang, controles op datakwaliteit en operationele monitoring.",
   },
   addOns: {
-    eyebrow: "Add-ons",
-    title: "Breid uit wanneer u eraan toe bent",
+    title: "Meer dan een datawarehouse",
     introText:
-      "Dankzij onze modulaire aanpak bouwt u voort op hetzelfde datafundament en voegt u nieuwe mogelijkheden toe zonder helemaal opnieuw te beginnen.",
+      "Breid je platform uit met de mogelijkheden die jouw organisatie nodig heeft.",
     items: [
       {
-        title: "Systeemkoppelingen en automatisering",
+        title: "Koppelingen en automatisering",
         description:
-          "Verbind bedrijfssystemen, stroomlijn gegevensuitwisseling en verminder repetitieve handmatige processen met koppelingen op maat.",
-        detail: "Systemen → Platform → Systemen",
+          "Synchroniseer gegevens tussen systemen, automatiseer gegevensuitwisseling en vervang repetitieve handmatige overdrachten door geautomatiseerde workflows.",
       },
       {
-        title: "Business intelligence en rapportage",
+        title: "Business intelligence",
         description:
-          "Geef uw teams waardevolle inzichten met dashboards en rapportages die gebouwd zijn op betrouwbare, consistente data.",
-        detail: "Platform → Dashboards",
+          "Power BI-dashboards op maat van jouw teams, van dagelijkse prestatiebewaking tot managementrapportage.",
       },
       {
         title: "Maatwerkapplicaties",
         description:
-          "Maak van uw data praktische hulpmiddelen die aansluiten op de manier waarop uw teams echt werken.",
-        detail: "Platform → Uw applicatie",
+          "Interne tools op maat voor bedrijfsprocessen die onvoldoende worden ondersteund door standaardsoftware.",
       },
     ],
   },

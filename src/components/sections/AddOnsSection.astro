@@ -4,13 +4,18 @@ import { getDictionary } from "@/i18n";
 import Container from "@/components/ui/Container.astro";
 
 const t = getDictionary(Astro.url);
+
+// Schematic illustrations (120 x 72): integrations, dashboard, application.
+const illustrations = [
+  '<rect x="4" y="22" width="28" height="28" rx="5"/><rect x="88" y="22" width="28" height="28" rx="5"/><circle cx="60" cy="36" r="10"/><path d="M32 30h18M70 30h18M32 42h18M70 42h18"/><path d="m84 26 4 4-4 4M36 38l-4 4 4 4"/><path d="M56 36h8"/>',
+  '<rect x="8" y="8" width="104" height="56" rx="6"/><path d="M8 20h104"/><path d="M24 54V40M40 54V32M56 54V44M72 54V28"/><path d="M88 54V36" /><path d="M24 54h64" stroke-opacity="0.4"/>',
+  '<rect x="14" y="6" width="92" height="60" rx="6"/><path d="M14 18h92"/><path d="M26 30h30M26 42h22M26 54h26"/><rect x="68" y="28" width="26" height="8" rx="4"/><path d="m64 52 4 4 8-8"/>',
+];
 ---
 
 <section id="add-ons">
   <Container class="py-20 md:py-24 lg:py-28">
     <header class="max-w-2xl" data-reveal>
-      <p class="mb-5 text-sm font-medium text-brand-600">{t.addOns.eyebrow}</p>
-
       <h2
         class="text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
       >
@@ -22,30 +27,24 @@ const t = getDictionary(Astro.url);
       </p>
     </header>
 
-    <div class="mt-14 grid gap-5 md:mt-20 md:grid-cols-3">
+    <div class="mt-14 grid gap-5 md:mt-16 md:grid-cols-3">
       {
         t.addOns.items.map((addOn, index) => (
           <article
-            class="group flex flex-col justify-between rounded-2xl border border-ink/10 bg-white/60 p-7 transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_60px_-30px_rgb(0_17_38/0.3)] md:p-8"
+            class="flex flex-col rounded-2xl border border-ink/10 bg-white/60 p-7 md:p-8"
             data-reveal
             style={`--reveal-index: ${index}`}
           >
-            <div>
-              <span class="inline-flex rounded-full border border-dashed border-ink/25 px-3 py-1 text-xs font-medium text-ink/55">
-                {t.common.addOn}
-              </span>
-
-              <h3 class="mt-8 text-2xl font-semibold leading-tight tracking-[-0.025em]">
-                {addOn.title}
-              </h3>
-
-              <p class="mt-4 leading-relaxed text-ink/70">
-                {addOn.description}
-              </p>
+            <div class="flex h-36 items-center justify-center rounded-xl bg-brand-600/[0.06] text-brand-600" aria-hidden="true">
+              <svg viewBox="0 0 120 72" class="h-24 w-auto" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={illustrations[index]} />
             </div>
 
-            <p class="mt-10 border-t border-ink/10 pt-5 text-sm font-medium text-brand-600">
-              {addOn.detail}
+            <h3 class="mt-8 text-2xl font-semibold leading-tight tracking-[-0.025em]">
+              {addOn.title}
+            </h3>
+
+            <p class="mt-4 leading-relaxed text-ink/70">
+              {addOn.description}
             </p>
           </article>
         ))
