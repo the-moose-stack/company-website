@@ -2,22 +2,14 @@
 import { getDictionary } from "@/i18n";
 
 import Container from "@/components/ui/Container.astro";
+import Icon from "@/components/ui/Icon.astro";
 
 const t = getDictionary(Astro.url).platform;
 
-const sourceIcons = [
-  '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-  '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
-  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>',
-];
-const outputIcon = '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>';
-const shieldIcon =
-  '<path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>';
-const extendIcon =
-  '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>';
+const sourceIcons = ["database", "table", "globe"] as const;
 const notes = [
-  { icon: shieldIcon, title: t.securityTitle, text: t.securityText },
-  { icon: extendIcon, title: t.extensionTitle, text: t.extensionText },
+  { icon: "shield" as const, title: t.securityTitle, text: t.securityText },
+  { icon: "extend" as const, title: t.extensionTitle, text: t.extensionText },
 ];
 ---
 
@@ -50,7 +42,7 @@ const notes = [
               {
                 t.sources.map((source, index) => (
                   <li class="flex items-center gap-3 text-[0.95rem] font-medium leading-tight">
-                    <svg viewBox="0 0 24 24" class="size-6 shrink-0 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={sourceIcons[index]} />
+                    <Icon name={sourceIcons[index]} class="size-6 shrink-0 text-brand-600" strokeWidth={1.5} />
                     {source.label}
                   </li>
                 ))
@@ -105,7 +97,7 @@ const notes = [
           <span class="relative block size-[6.5rem]" aria-hidden="true">
             <span class="absolute bottom-3 left-3 right-0 top-0 rounded-xl border border-brand-600/25 bg-brand-600/[0.06]"></span>
             <span class="absolute bottom-0 left-0 right-3 top-3 flex items-center justify-center rounded-xl border border-brand-600/40 bg-white text-brand-600">
-              <svg viewBox="0 0 24 24" class="size-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={outputIcon} />
+              <Icon name="report" class="size-9" strokeWidth={1.5} />
             </span>
           </span>
           <p class="order-first mb-4 font-semibold lg:absolute lg:bottom-full lg:left-1/2 lg:w-48 lg:-translate-x-1/2 lg:leading-none">{t.outputTitle}</p>
@@ -120,7 +112,7 @@ const notes = [
         notes.map((note, index) => (
           <li class="flex gap-4" data-reveal style={`--reveal-index: ${index}`}>
             <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-600/10 text-brand-600" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={note.icon} />
+              <Icon name={note.icon} class="size-5" />
             </span>
             <div>
               <h3 class="text-xl font-semibold tracking-[-0.02em]">{note.title}</h3>
