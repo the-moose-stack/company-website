@@ -40,7 +40,6 @@ export const en = {
   navigation: [
     { label: "The Platform", href: "#platform" },
     { label: "Add-ons", href: "#add-ons" },
-    { label: "Why us", href: "#why" },
     { label: "About us", href: "#about" },
   ],
   header: { cta: "Get in touch" },
@@ -136,44 +135,15 @@ export const en = {
       },
     ],
   },
-  why: {
-    eyebrow: "Why us",
-    title: "Built for the way your business evolves",
-    principles: [
-      {
-        title: "A reusable foundation",
-        description:
-          "Build on an established data platform rather than starting from scratch with every new requirement.",
-      },
-      {
-        title: "Practical solutions",
-        description:
-          "We focus on solving real operational challenges, not introducing technology for its own sake.",
-      },
-      {
-        title: "Flexibility without unnecessary complexity",
-        description:
-          "Combine a consistent technical foundation with the flexibility to accommodate your organisation’s specific requirements.",
-      },
-      {
-        title: "Designed for the long term",
-        description:
-          "Maintainability, reliability and extensibility are considered from the outset, so your platform can continue to evolve with your business.",
-      },
-    ] satisfies Feature[],
-  },
   about: {
     eyebrow: "About us",
-    title: "Technology grounded in practical experience",
+    title: "A technology partner, not just a platform",
     paragraphs: [
       {
-        text: "The Moose Stack is a specialist data and technology company based in the Netherlands.",
+        text: "The Moose Stack is an independent data and technology company based in the Netherlands, with experience building and operating data platforms in international business environments.",
       },
       {
-        text: "We combine expertise in data engineering, cloud architecture, analytics and application development to help organisations make better use of their data.",
-      },
-      {
-        text: "We believe good technology should simplify the way organisations work. Our approach combines a reusable technical foundation with solutions tailored to the needs of each organisation.",
+        text: "We work directly with your team, combining technical expertise with an understanding of your day-to-day operations. From the first conversation to ongoing management, we stay closely involved in the solutions we deliver.",
       },
     ],
   },

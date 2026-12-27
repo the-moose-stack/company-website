@@ -27,7 +27,6 @@ export const nl: Dictionary = {
   navigation: [
     { label: "Het Platform", href: "#platform" },
     { label: "Add-ons", href: "#add-ons" },
-    { label: "Waarom wij", href: "#why" },
     { label: "Over ons", href: "#about" },
   ],
   header: { cta: "Neem contact op" },
@@ -123,44 +122,15 @@ export const nl: Dictionary = {
       },
     ],
   },
-  why: {
-    eyebrow: "Waarom wij",
-    title: "Gebouwd voor een organisatie in beweging",
-    principles: [
-      {
-        title: "Een herbruikbaar fundament",
-        description:
-          "Bouw voort op een beproefd dataplatform in plaats van bij elke nieuwe wens opnieuw te beginnen.",
-      },
-      {
-        title: "Praktische oplossingen",
-        description:
-          "Wij richten ons op het oplossen van echte operationele uitdagingen, niet op technologie omwille van de technologie.",
-      },
-      {
-        title: "Flexibiliteit zonder onnodige complexiteit",
-        description:
-          "Combineer een consistent technisch fundament met de flexibiliteit om de specifieke eisen van uw organisatie in te passen.",
-      },
-      {
-        title: "Ontworpen voor de lange termijn",
-        description:
-          "Onderhoudbaarheid, betrouwbaarheid en uitbreidbaarheid krijgen vanaf het begin aandacht, zodat uw platform kan blijven meegroeien met uw organisatie.",
-      },
-    ],
-  },
   about: {
     eyebrow: "Over ons",
-    title: "Technologie met een praktische basis",
+    title: "Een technologiepartner, niet alleen een platform",
     paragraphs: [
       {
-        text: "The Moose Stack is een gespecialiseerd data- en technologiebedrijf gevestigd in Nederland.",
+        text: "The Moose Stack is een onafhankelijk data- en technologiebedrijf gevestigd in Nederland, met ervaring in het bouwen en beheren van dataplatformen binnen internationale bedrijfsomgevingen.",
       },
       {
-        text: "Wij combineren expertise in data engineering, cloudarchitectuur, analyse en applicatieontwikkeling om organisaties te helpen beter gebruik te maken van hun data.",
-      },
-      {
-        text: "Wij geloven dat goede technologie de manier waarop organisaties werken eenvoudiger moet maken. Onze aanpak combineert een herbruikbaar technisch fundament met oplossingen op maat voor elke organisatie.",
+        text: "Wij werken rechtstreeks met jouw team en combineren technische expertise met begrip van jullie dagelijkse operatie. Van het eerste gesprek tot en met het doorlopende beheer blijven we nauw betrokken bij de oplossingen die we leveren.",
       },
     ],
   },
