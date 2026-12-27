@@ -107,6 +107,7 @@ export const en = {
     ],
     outputTitle: "Analytics-ready data",
     outputText: "Available to authorised teams and tools.",
+    extensionTitle: "Room to extend",
     extensionText:
       "Additional integrations, dashboards and applications can be built on top of the platform.",
     securityTitle: "Security and governance",

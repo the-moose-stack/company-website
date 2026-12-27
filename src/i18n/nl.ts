@@ -90,6 +90,7 @@ export const nl: Dictionary = {
     ],
     outputTitle: "Data klaar voor analyse",
     outputText: "Beschikbaar voor geautoriseerde gebruikers en applicaties.",
+    extensionTitle: "Ruimte om uit te breiden",
     extensionText:
       "Het platform kan worden uitgebreid met aanvullende integraties, dashboards en applicaties.",
     securityTitle: "Beveiliging en governance",
