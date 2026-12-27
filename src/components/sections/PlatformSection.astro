@@ -41,7 +41,8 @@ const notes = [
       <div class="grid items-stretch gap-4 lg:grid-cols-[14rem_3rem_1fr_3rem_12rem] lg:gap-0">
         <!-- Sources -->
         <div class="flex flex-col justify-center">
-          <p class="mb-4 text-xs font-medium uppercase tracking-[0.14em] text-ink/55">
+          <div class="relative">
+          <p class="mb-4 text-xs font-medium uppercase tracking-[0.14em] text-ink/55 lg:absolute lg:bottom-full lg:left-0">
             {t.sourcesLabel}
           </p>
           <div class="flex items-stretch gap-2">
@@ -56,6 +57,7 @@ const notes = [
               }
             </ul>
             <div class="my-3 hidden w-3 shrink-0 rounded-r-sm border-y border-r border-ink/30 lg:block" aria-hidden="true"></div>
+          </div>
           </div>
         </div>
 
