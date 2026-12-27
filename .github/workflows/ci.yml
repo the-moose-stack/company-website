@@ -83,11 +83,4 @@ jobs:
           path: dist
 
       - name: Run Lighthouse CI
-        run: |
-          npx --yes @lhci/cli@0.14.x autorun \
-            --collect.staticDistDir=./dist \
-            --assert.assertions.categories:performance=warn \
-            --assert.assertions.categories:accessibility=error \
-            --assert.assertions.categories:best-practices=warn \
-            --assert.assertions.categories:seo=warn \
-            --upload.target=temporary-public-storage
+        run: npx --yes @lhci/cli@0.14.x autorun

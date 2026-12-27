@@ -1,0 +1,28 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./dist"
+    },
+    "assert": {
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": ".*",
+          "assertions": {
+            "categories:performance": "warn",
+            "categories:accessibility": "error",
+            "categories:best-practices": "warn"
+          }
+        },
+        {
+          "matchingUrlPattern": "^(?!.*404\\.html).*$",
+          "assertions": {
+            "categories:seo": "warn"
+          }
+        }
+      ]
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}

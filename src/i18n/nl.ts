@@ -14,7 +14,7 @@ export const nl: Dictionary = {
     ogLocale: "nl_NL",
     titleSuffix: "Azure-native dataplatform",
     description:
-      "Breng versnipperde data samen, verminder handmatig werk en geef uw teams een betrouwbaar fundament voor rapportage, automatisering en betere beslissingen.",
+      "Wij richten een centraal datawarehouse in en beheren dit, afgestemd op jouw organisatie. Zo kun je je data inzetten voor rapportages, automatisering en maatwerkapplicaties.",
   },
   common: {
     skipToContent: "Ga naar de inhoud",
@@ -35,19 +35,19 @@ export const nl: Dictionary = {
   header: { cta: "Neem contact op" },
   hero: {
     badge: "Azure-native dataplatform",
-    titleLead: "Al uw data.",
-    titleTrail: "Eén betrouwbaar fundament.",
+    titleLead: "Al je data.",
+    titleTrail: "Eén betrouwbare basis.",
     introText:
       "Breng versnipperde data samen, verminder handmatig werk en geef uw teams een betrouwbaar fundament voor rapportage, automatisering en betere beslissingen.",
     primaryCta: "Neem contact op",
     secondaryCta: "Ontdek het platform",
     panel: {
-      sourcesLabel: "Uw data",
-      sources: ["Bedrijfssystemen", "Operationele data", "Externe bronnen"],
+      sourcesLabel: "Databronnen",
+      sources: ["Bedrijfssystemen", "Bestanden & spreadsheets", "Externe bronnen"],
       platform: "The Moose Stack",
       platformName: "Dataplatform",
-      platformNote: "Samengebrachte, betrouwbare data, klaar voor analyse",
-      capabilitiesLabel: "Gekoppelde mogelijkheden",
+      platformNote: "Microsoft Azure",
+      capabilitiesLabel: "Wat je kunt bouwen",
       capabilities: ["Analyse", "Automatisering", "Applicaties"],
     },
   },

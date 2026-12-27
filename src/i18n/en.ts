@@ -31,7 +31,7 @@ export const en = {
     ogLocale: "en_GB",
     titleSuffix: "Azure-native data platform",
     description:
-      "Bring fragmented data together, reduce manual work and give your teams a reliable foundation for reporting, automation and smarter decisions.",
+      "We implement and manage a central data warehouse tailored to your organisation, making your data available for reporting, automation and custom applications.",
   },
   common: {
     skipToContent: "Skip to content",
@@ -59,12 +59,12 @@ export const en = {
     primaryCta: "Get in touch",
     secondaryCta: "Explore the platform",
     panel: {
-      sourcesLabel: "Your data",
-      sources: ["Business systems", "Operational data", "External sources"],
+      sourcesLabel: "Data sources",
+      sources: ["Business systems", "Files & spreadsheets", "External sources"],
       platform: "The Moose Stack",
       platformName: "Data Platform",
-      platformNote: "Unified, reliable, analytics-ready data",
-      capabilitiesLabel: "Connected capabilities",
+      platformNote: "Microsoft Azure",
+      capabilitiesLabel: "What you can build",
       capabilities: ["Analytics", "Automation", "Applications"],
     },
   },
