@@ -7,14 +7,15 @@ import Icon from "@/components/ui/Icon.astro";
 const t = getDictionary(Astro.url).platform;
 
 const sourceIcons = ["database", "table", "globe"] as const;
+const ongoingIcons = ["lock", "pulse", "wrench"] as const;
 const notes = [
   { icon: "shield" as const, title: t.securityTitle, text: t.securityText },
-  { icon: "extend" as const, title: t.extensionTitle, text: t.extensionText },
+  { icon: "cloud" as const, title: t.hostingTitle, text: t.hostingText },
 ];
 ---
 
 <section id="platform" class="border-t border-ink/10">
-  <Container class="py-16 md:py-20 lg:py-24">
+  <Container class="pb-16 pt-16 md:pb-20 md:pt-20 lg:pb-20 lg:pt-24">
     <header class="max-w-3xl" data-reveal>
       <h2
         class="text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
@@ -53,7 +54,7 @@ const notes = [
           </div>
         </div>
 
-        <div class="flex items-center justify-center text-ink" aria-hidden="true">
+        <div class="flow-connector text-ink" aria-hidden="true">
           <div class="flow-line flow-line--responsive"></div>
         </div>
 
@@ -64,22 +65,26 @@ const notes = [
             <p class="mt-2 text-xl font-semibold tracking-[-0.02em]">{t.warehouse}</p>
           </div>
 
-          <ol class="mt-6 grid gap-3 md:grid-cols-3">
+          <ol class="mt-6 grid gap-5 md:grid-cols-3">
             {
               t.steps.map((step, index) => (
-                <li class="rounded-xl border border-white/15 bg-white/[0.06] p-4">
+                <li class="relative rounded-xl border border-white/15 bg-white/[0.06] p-4">
                   <p class="text-xs font-medium text-brand-300">0{index + 1}</p>
                   <p class="mt-1 font-semibold">{step.title}</p>
                   <p class="mt-1 text-sm leading-snug text-white/75">{step.description}</p>
+                  {index < t.steps.length - 1 && (
+                    <span class="step-link text-white/40" aria-hidden="true" />
+                  )}
                 </li>
               ))
             }
           </ol>
 
-          <ul class="mt-4 flex flex-wrap justify-center gap-2 border-t border-white/15 pt-4">
+          <ul class="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-white/15 pt-4">
             {
-              t.ongoing.map((item) => (
-                <li class="rounded-full border border-dashed border-white/30 px-3.5 py-1.5 text-sm text-white/85">
+              t.ongoing.map((item, index) => (
+                <li class="flex items-center gap-2 text-sm text-white/85">
+                  <Icon name={ongoingIcons[index]} class="size-4 shrink-0 text-brand-300" />
                   {item.label}
                 </li>
               ))
@@ -87,7 +92,7 @@ const notes = [
           </ul>
         </div>
 
-        <div class="flex items-center justify-center text-ink" aria-hidden="true">
+        <div class="flow-connector text-ink" aria-hidden="true">
           <div class="flow-line flow-line--responsive"></div>
         </div>
 

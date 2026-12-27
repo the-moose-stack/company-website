@@ -84,7 +84,7 @@ export const en = {
   platform: {
     title: "The data platform",
     introText:
-      "We deploy an Azure data warehouse, connect your agreed data sources and take care of the processing and ongoing management behind it.",
+      "The core platform includes the Azure data warehouse, integration of agreed data sources, data processing and ongoing technical management.",
     diagramLabel: "Architecture diagram",
     sourcesLabel: "Your data sources",
     sources: [
@@ -106,12 +106,12 @@ export const en = {
     ],
     outputTitle: "Analytics-ready data",
     outputText: "Available to authorised teams and tools.",
-    extensionTitle: "Room to extend",
-    extensionText:
-      "Additional integrations, dashboards and applications can be built on top of the platform.",
+    hostingTitle: "Azure, set up for you",
+    hostingText:
+      "We set up and configure the Azure environment for you, so no existing Azure platform is needed and your data stays under your organisation’s control.",
     securityTitle: "Security and governance",
     securityText:
-      "The platform is configured around your organisation’s cloud and security requirements, with controlled access, data quality checks and operational monitoring.",
+      "Configured around your organisation’s security requirements, with controlled access and operational monitoring.",
   },
   addOns: {
     title: "Beyond the data warehouse",

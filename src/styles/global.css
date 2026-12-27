@@ -165,6 +165,69 @@
   animation-name: flow-y;
 }
 
+/* Arrowheads: make the direction of the data flow explicit */
+
+.flow-connector {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flow-connector::after,
+.step-link::after {
+  content: "";
+  position: absolute;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  opacity: 0.55;
+  /* Points down (stacked layout) */
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* Short link between the Ingest, Prepare and Deliver steps */
+.step-link {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 1.25rem;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 48rem) {
+  .step-link {
+    top: 50%;
+    left: 100%;
+    width: 1.25rem;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+
+  .step-link::after {
+    bottom: auto;
+    left: auto;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+}
+
+@media (min-width: 64rem) {
+  .flow-connector::after {
+    bottom: auto;
+    left: auto;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+}
+
 @keyframes flow-x {
   to {
     transform: translateX(100%);

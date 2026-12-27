@@ -25,7 +25,7 @@ export const nl: Dictionary = {
     backToTop: "Terug naar boven",
   },
   navigation: [
-    { label: "Het Platform", href: "#platform" },
+    { label: "Het platform", href: "#platform" },
     { label: "Add-ons", href: "#add-ons" },
     { label: "Over ons", href: "#about" },
   ],
@@ -71,7 +71,7 @@ export const nl: Dictionary = {
   platform: {
     title: "Het dataplatform",
     introText:
-      "Wij richten een Azure-datawarehouse in, sluiten de overeengekomen databronnen aan en verzorgen de dataverwerking en het doorlopende beheer.",
+      "Het kernplatform omvat het Azure-datawarehouse, de koppeling van afgesproken databronnen, dataverwerking en doorlopend technisch beheer.",
     diagramLabel: "Architectuurdiagram",
     sourcesLabel: "Jouw databronnen",
     sources: [
@@ -82,7 +82,7 @@ export const nl: Dictionary = {
     warehouse: "Azure-datawarehouse",
     core: "Basisplatform",
     steps: [
-      { title: "Inladen", description: "Data verzamelen uit overeengekomen bronnen." },
+      { title: "Inladen", description: "Data verzamelen uit afgesproken bronnen." },
       { title: "Verwerken", description: "Data transformeren, valideren en modelleren." },
       { title: "Beschikbaar stellen", description: "Gestructureerde datasets toegankelijk maken." },
     ],
@@ -93,12 +93,12 @@ export const nl: Dictionary = {
     ],
     outputTitle: "Data klaar voor analyse",
     outputText: "Beschikbaar voor geautoriseerde gebruikers en applicaties.",
-    extensionTitle: "Ruimte om uit te breiden",
-    extensionText:
-      "Het platform kan worden uitgebreid met aanvullende integraties, dashboards en applicaties.",
+    hostingTitle: "Azure, voor je ingericht",
+    hostingText:
+      "Wij richten de Azure-omgeving voor je in, zodat je geen bestaand Azure-platform nodig hebt en je data onder controle van jouw organisatie blijft.",
     securityTitle: "Beveiliging en governance",
     securityText:
-      "Het platform wordt ingericht op basis van de cloud- en beveiligingseisen van jouw organisatie, met gereguleerde toegang, controles op datakwaliteit en operationele monitoring.",
+      "Ingericht op basis van de beveiligingseisen van jouw organisatie, met beheerde toegangsrechten en operationele monitoring.",
   },
   addOns: {
     title: "Meer dan een datawarehouse",
@@ -108,12 +108,12 @@ export const nl: Dictionary = {
       {
         title: "Koppelingen en automatisering",
         description:
-          "Synchroniseer gegevens tussen systemen, automatiseer gegevensuitwisseling en vervang repetitieve handmatige overdrachten door geautomatiseerde workflows.",
+          "Synchroniseer gegevens tussen systemen, automatiseer gegevensuitwisseling en vervang terugkerende handmatige handelingen door geautomatiseerde workflows.",
       },
       {
         title: "Business intelligence",
         description:
-          "Power BI-dashboards op maat van jouw teams, van dagelijkse prestatiebewaking tot managementrapportage.",
+          "Power BI-dashboards afgestemd op jouw teams, van inzicht in dagelijkse prestaties tot managementrapportage.",
       },
       {
         title: "Maatwerkapplicaties",
@@ -124,7 +124,7 @@ export const nl: Dictionary = {
   },
   about: {
     eyebrow: "Over ons",
-    title: "Een technologiepartner, niet alleen een platform",
+    title: "Meer dan een platform, een technologiepartner",
     paragraphs: [
       {
         text: "The Moose Stack is een onafhankelijk data- en technologiebedrijf gevestigd in Nederland, met ervaring in het bouwen en beheren van dataplatformen binnen internationale bedrijfsomgevingen.",
