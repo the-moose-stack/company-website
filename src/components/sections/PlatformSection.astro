@@ -108,10 +108,8 @@ const notes = [
               <svg viewBox="0 0 24 24" class="size-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={outputIcon} />
             </span>
           </span>
-          <div class="mt-4 lg:absolute lg:left-1/2 lg:top-full lg:w-48 lg:-translate-x-1/2">
-            <p class="font-semibold">{t.outputTitle}</p>
-            <p class="mt-1 text-sm leading-snug text-ink/70">{t.outputText}</p>
-          </div>
+          <p class="order-first mb-4 font-semibold lg:absolute lg:bottom-full lg:left-1/2 lg:w-48 lg:-translate-x-1/2 lg:leading-none">{t.outputTitle}</p>
+          <p class="mt-4 text-sm leading-snug text-ink/70 lg:absolute lg:left-1/2 lg:top-full lg:w-48 lg:-translate-x-1/2">{t.outputText}</p>
           </div>
         </div>
       </div>
