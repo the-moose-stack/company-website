@@ -1,6 +1,8 @@
 ---
 import * as Site from "@/config/site";
+import { getDictionary } from "@/i18n";
 
+const t = getDictionary(Astro.url);
 ---
 
 <section id="contact" class="px-[var(--site-gutter)] py-16 md:py-24">
@@ -18,13 +20,11 @@ import * as Site from "@/config/site";
       <h2
         class="max-w-3xl text-[clamp(2.5rem,5.5vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]"
       >
-        Ready to bring your data together?
+        {t.contact.title}
       </h2>
 
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/65">
-        Tell us about your current setup and analytics needs, and together we’ll
-        shape a solution that works for your team. Whether you have a clear
-        vision or are simply exploring your options, we’d love to hear from you.
+        {t.contact.bodyText}
       </p>
 
       <a

@@ -1,25 +1,27 @@
 ---
-import { principles } from "@/data/solution";
+import { getDictionary } from "@/i18n";
 
 import Container from "@/components/ui/Container.astro";
+
+const t = getDictionary(Astro.url);
 ---
 
 <section id="why" class="border-t border-ink/10">
   <Container class="py-24 md:py-32 lg:py-40">
     <div class="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
       <header data-reveal>
-        <p class="mb-5 text-sm font-medium text-brand-600">Why us</p>
+        <p class="mb-5 text-sm font-medium text-brand-600">{t.why.eyebrow}</p>
 
         <h2
           class="text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
         >
-          Built for teams that need to move.
+          {t.why.title}
         </h2>
       </header>
 
       <ol class="divide-y divide-ink/10 border-y border-ink/10">
         {
-          principles.map((item, index) => (
+          t.why.principles.map((item, index) => (
             <li
               class="grid gap-3 py-8 md:grid-cols-[3rem_1fr] md:gap-6 md:py-10"
               data-reveal

@@ -1,11 +1,9 @@
 ---
+import { getDictionary } from "@/i18n";
+
 import Container from "@/components/ui/Container.astro";
 
-const addOns = [
-  { label: "HubSpot sync", note: "CRM always current" },
-  { label: "Power BI", note: "Team dashboards" },
-  { label: "Custom apps", note: "Internal tools" },
-];
+const t = getDictionary(Astro.url);
 ---
 
 <section class="relative overflow-hidden">
@@ -28,7 +26,7 @@ const addOns = [
         <span
           class="size-1.5 rounded-full bg-brand-600 [animation:pulse-dot_2.4s_ease-in-out_infinite]"
           aria-hidden="true"></span>
-        Azure-native data warehouse
+        {t.hero.badge}
       </p>
 
       <h1
@@ -36,8 +34,8 @@ const addOns = [
         data-reveal
         style="--reveal-index: 1"
       >
-        All your data.
-        <span class="text-ink/40">One reliable foundation.</span>
+        {t.hero.titleLead}
+        <span class="text-ink/40">{t.hero.titleTrail}</span>
       </h1>
 
       <p
@@ -45,9 +43,7 @@ const addOns = [
         data-reveal
         style="--reveal-index: 2"
       >
-        The Solution brings your Emprising data into a single Azure data
-        warehouse, ready for analytics. Then connect HubSpot, Power BI and
-        custom apps as you grow.
+        {t.hero.introText}
       </p>
 
       <div
@@ -59,14 +55,14 @@ const addOns = [
           href="#contact"
           class="inline-flex min-h-12 items-center rounded-full bg-ink px-7 text-[0.95rem] font-medium text-white transition-colors duration-200 hover:bg-brand-600"
         >
-          Talk to us
+          {t.hero.primaryCta}
         </a>
 
         <a
           href="#how-it-works"
           class="group inline-flex min-h-12 items-center gap-2 text-[0.95rem] font-medium text-ink/80 transition-colors hover:text-ink"
         >
-          See how it works
+          {t.hero.secondaryCta}
           <span
             class="transition-transform duration-200 group-hover:translate-y-0.5"
             aria-hidden="true">↓</span
@@ -89,12 +85,12 @@ const addOns = [
         <div class="flex items-center justify-between rounded-xl border border-brand-600/20 bg-brand-600/[0.06] px-5 py-4">
           <div>
             <p class="text-xs font-medium uppercase tracking-[0.14em] text-ink/45">
-              Your data
+              {t.hero.panel.yourData}
             </p>
-            <p class="mt-1 font-semibold">Emprising</p>
+            <p class="mt-1 font-semibold">{t.hero.panel.source}</p>
           </div>
           <span class="rounded-full bg-brand-600/10 px-2.5 py-1 text-xs font-medium text-brand-600">
-            Included
+            {t.common.included}
           </span>
         </div>
 
@@ -106,17 +102,17 @@ const addOns = [
         <div class="rounded-xl bg-ink px-5 py-5 text-white">
           <div class="flex items-center justify-between">
             <p class="text-xs font-medium uppercase tracking-[0.14em] text-white/55">
-              The Solution
+              {t.hero.panel.solution}
             </p>
             <span class="rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium">
-              Included
+              {t.common.included}
             </span>
           </div>
           <p class="mt-2 text-xl font-semibold tracking-[-0.02em]">
-            Azure data warehouse
+            {t.hero.panel.warehouse}
           </p>
           <p class="mt-1 text-sm text-white/60">
-            Unified, modelled and ready for analytics
+            {t.hero.panel.warehouseNote}
           </p>
         </div>
 
@@ -126,12 +122,12 @@ const addOns = [
 
         <!-- 3. Add-ons -->
         <p class="mb-3 mt-3 text-xs font-medium uppercase tracking-[0.14em] text-ink/45">
-          Optional add-ons
+          {t.hero.panel.optionalAddOns}
         </p>
 
         <div class="grid grid-cols-3 gap-2.5">
           {
-            addOns.map((addOn) => (
+            t.hero.panel.addOns.map((addOn) => (
               <div class="rounded-xl border border-dashed border-ink/25 px-3.5 py-3.5">
                 <p class="text-sm font-semibold leading-tight">{addOn.label}</p>
                 <p class="mt-1 text-xs leading-snug text-ink/55">{addOn.note}</p>

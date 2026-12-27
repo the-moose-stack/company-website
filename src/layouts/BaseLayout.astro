@@ -1,33 +1,39 @@
 ---
 import * as Site from "@/config/site";
+import { getDictionary, getLocale, localePath, locales } from "@/i18n";
 
 import SiteFooter from "@/components/site/SiteFooter.astro";
 import SiteHeader from "@/components/site/SiteHeader.astro";
 
 import "@/styles/global.css";
 
-interface Props {
-  title?: string;
-  description?: string;
-}
+const t = getDictionary(Astro.url);
+const locale = getLocale(Astro.url);
 
-const { title = Site.name, description = Site.description } = Astro.props;
-
-const documentTitle =
-  title === Site.name ? `${Site.name} — The Solution` : `${title} — ${Site.name}`;
+const documentTitle = `${Site.name} — ${t.meta.titleSuffix}`;
+const abs = (path: string) => new URL(path, Site.url).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={t.meta.lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={t.meta.description} />
+    <meta property="og:title" content={documentTitle} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:locale" content={t.meta.ogLocale} />
     <meta name="theme-color" content="#f4f5f7" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{documentTitle}</title>
-    <link rel="canonical" href={new URL(Astro.url.pathname, Site.url)} />
+    <link rel="canonical" href={abs(localePath(locale))} />
+    {
+      locales.map((code) => (
+        <link rel="alternate" hreflang={code} href={abs(localePath(code))} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={abs(localePath("en"))} />
 
     <!-- Enables reveal styles only when JS runs, so content never stays hidden -->
     <script is:inline>
@@ -40,7 +46,7 @@ const documentTitle =
       href="#main-content"
       class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-md bg-ink px-4 py-2 text-white transition-transform focus:translate-y-0"
     >
-      Skip to content
+      {t.common.skipToContent}
     </a>
 
     <SiteHeader />

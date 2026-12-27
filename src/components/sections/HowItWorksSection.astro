@@ -1,21 +1,7 @@
 ---
-interface Node {
-  label: string;
-  addOn?: boolean;
-}
+import { getDictionary } from "@/i18n";
 
-const sources: Node[] = [
-  { label: "Emprising" },
-  { label: "Licensee", addOn: true },
-  { label: "HubSpot & other CRMs", addOn: true },
-];
-
-const outputs: Node[] = [
-  { label: "Analytics & reporting" },
-  { label: "Power BI dashboards", addOn: true },
-  { label: "HubSpot sync", addOn: true },
-  { label: "Custom internal apps", addOn: true },
-];
+const t = getDictionary(Astro.url);
 ---
 
 <section
@@ -33,17 +19,16 @@ const outputs: Node[] = [
 
     <div class="relative px-7 py-16 md:px-16 md:py-24 lg:px-24 lg:py-28">
     <header class="max-w-2xl" data-reveal>
-      <p class="mb-5 text-sm font-medium text-brand-300">How it works</p>
+      <p class="mb-5 text-sm font-medium text-brand-300">{t.howItWorks.eyebrow}</p>
 
       <h2
         class="text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
       >
-        From many sources to one clear picture.
+        {t.howItWorks.title}
       </h2>
 
       <p class="mt-6 text-lg leading-relaxed text-white/60">
-        Data flows into the warehouse, then out to the people and tools that
-        need it.
+        {t.howItWorks.introText}
       </p>
     </header>
 
@@ -54,11 +39,11 @@ const outputs: Node[] = [
       <!-- Sources -->
       <div>
         <p class="mb-4 text-xs font-medium uppercase tracking-[0.16em] text-white/40">
-          Sources
+          {t.howItWorks.sourcesLabel}
         </p>
         <ul class="space-y-3">
           {
-            sources.map((node) => (
+            t.howItWorks.sources.map((node) => (
               <li
                 class:list={[
                   "flex items-center justify-between rounded-xl px-5 py-4 text-[0.95rem]",
@@ -69,7 +54,7 @@ const outputs: Node[] = [
               >
                 {node.label}
                 {node.addOn && (
-                  <span class="text-xs text-white/40">Add-on</span>
+                  <span class="text-xs text-white/40">{t.common.addOn}</span>
                 )}
               </li>
             ))
@@ -87,12 +72,12 @@ const outputs: Node[] = [
         class="rounded-2xl bg-brand-600 p-8 text-center shadow-[0_30px_80px_-30px_rgb(38_125_253/0.6)] lg:min-w-64"
       >
         <p class="text-xs font-medium uppercase tracking-[0.16em] text-white/70">
-          The Solution
+          {t.howItWorks.solution}
         </p>
         <p class="mt-3 text-2xl font-semibold tracking-[-0.02em]">
-          Azure data warehouse
+          {t.howItWorks.warehouse}
         </p>
-        <p class="mt-2 text-sm text-white/70">Unified, modelled, current</p>
+        <p class="mt-2 text-sm text-white/70">{t.howItWorks.warehouseNote}</p>
       </div>
 
       <!-- Connector out -->
@@ -103,11 +88,11 @@ const outputs: Node[] = [
       <!-- Outputs -->
       <div>
         <p class="mb-4 text-xs font-medium uppercase tracking-[0.16em] text-white/40">
-          What you get
+          {t.howItWorks.outputsLabel}
         </p>
         <ul class="space-y-3">
           {
-            outputs.map((node) => (
+            t.howItWorks.outputs.map((node) => (
               <li
                 class:list={[
                   "flex items-center justify-between rounded-xl px-5 py-4 text-[0.95rem]",
@@ -118,7 +103,7 @@ const outputs: Node[] = [
               >
                 {node.label}
                 {node.addOn && (
-                  <span class="text-xs text-white/40">Add-on</span>
+                  <span class="text-xs text-white/40">{t.common.addOn}</span>
                 )}
               </li>
             ))
@@ -129,8 +114,7 @@ const outputs: Node[] = [
 
     <p class="mt-10 flex items-center gap-3 text-sm text-white/45">
       <span class="inline-block h-px w-6 bg-white/40" aria-hidden="true"></span>
-      Solid items are included in the core Solution. Dashed items are optional
-      add-ons.
+      {t.howItWorks.legendText}
     </p>
     </div>
   </div>

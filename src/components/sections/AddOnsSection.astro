@@ -1,29 +1,30 @@
 ---
-import { addOns } from "@/data/solution";
+import { getDictionary } from "@/i18n";
 
 import Container from "@/components/ui/Container.astro";
+
+const t = getDictionary(Astro.url);
 ---
 
 <section id="add-ons">
   <Container class="py-24 md:py-32 lg:py-40">
     <header class="max-w-2xl" data-reveal>
-      <p class="mb-5 text-sm font-medium text-brand-600">Add-ons</p>
+      <p class="mb-5 text-sm font-medium text-brand-600">{t.addOns.eyebrow}</p>
 
       <h2
         class="text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
       >
-        Extend it when you're ready.
+        {t.addOns.title}
       </h2>
 
       <p class="mt-6 text-lg leading-relaxed text-ink/65">
-        Each add-on builds on the same warehouse, so there is nothing to
-        rebuild and nothing to migrate.
+        {t.addOns.introText}
       </p>
     </header>
 
     <div class="mt-14 grid gap-5 md:mt-20 md:grid-cols-3">
       {
-        addOns.map((addOn, index) => (
+        t.addOns.items.map((addOn, index) => (
           <article
             class="group flex flex-col justify-between rounded-2xl border border-ink/10 bg-white/60 p-7 transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_60px_-30px_rgb(0_17_38/0.3)] md:p-8"
             data-reveal
@@ -31,7 +32,7 @@ import Container from "@/components/ui/Container.astro";
           >
             <div>
               <span class="inline-flex rounded-full border border-dashed border-ink/25 px-3 py-1 text-xs font-medium text-ink/55">
-                Add-on
+                {t.common.addOn}
               </span>
 
               <h3 class="mt-8 text-2xl font-semibold leading-tight tracking-[-0.025em]">

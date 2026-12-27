@@ -2,10 +2,15 @@
 import { Image } from "astro:assets";
 
 import * as Site from "@/config/site";
+import { getDictionary, getLocale, localePath } from "@/i18n";
 
 import logo from "@/assets/logo.png";
 
 import Container from "@/components/ui/Container.astro";
+import LanguageSwitcher from "@/components/site/LanguageSwitcher.astro";
+
+const t = getDictionary(Astro.url);
+const locale = getLocale(Astro.url);
 ---
 
 <header
@@ -13,20 +18,20 @@ import Container from "@/components/ui/Container.astro";
   data-site-header
 >
   <Container
-    class="grid h-[var(--site-header-height)] grid-cols-[1fr_auto] items-center gap-6 lg:grid-cols-[1fr_auto_1fr]"
+    class="grid h-[var(--site-header-height)] grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]"
   >
     <a
-      href="/"
+      href={localePath(locale)}
       class="flex w-fit items-center"
-      aria-label={`${Site.name} home`}
+      aria-label={`${Site.name} ${t.common.home}`}
     >
       <Image src={logo} alt={Site.name} height={72} class="h-9 w-auto" loading="eager" />
     </a>
 
-    <nav class="hidden lg:block" aria-label="Primary navigation">
+    <nav class="hidden lg:block" aria-label={t.common.primaryNavigation}>
       <ul class="flex items-center gap-8">
         {
-          Site.navigation.map((item) => (
+          t.navigation.map((item) => (
             <li>
               <a
                 href={item.href}
@@ -41,11 +46,14 @@ import Container from "@/components/ui/Container.astro";
       </ul>
     </nav>
 
-    <a
-      href="#contact"
-      class="inline-flex min-h-10 items-center justify-self-end rounded-full bg-ink px-5 text-sm font-medium text-white transition-colors duration-200 hover:bg-brand-600"
-    >
-      Get in touch
-    </a>
+    <div class="flex items-center gap-3 justify-self-end">
+      <LanguageSwitcher />
+      <a
+        href="#contact"
+        class="inline-flex min-h-10 items-center rounded-full bg-ink px-5 text-sm font-medium text-white transition-colors duration-200 hover:bg-brand-600"
+      >
+        {t.header.cta}
+      </a>
+    </div>
   </Container>
 </header>

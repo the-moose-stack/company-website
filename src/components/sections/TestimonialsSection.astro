@@ -1,7 +1,14 @@
 ---
-import { visibleTestimonials } from "@/data/testimonials";
+import { getDictionary } from "@/i18n";
 
 import Container from "@/components/ui/Container.astro";
+
+const t = getDictionary(Astro.url);
+
+/** Placeholders show in the dev server only, never in a production build. */
+const visibleTestimonials = t.testimonials.items.filter(
+  (item) => !item.placeholder || import.meta.env.DEV,
+);
 ---
 
 {
@@ -9,10 +16,10 @@ import Container from "@/components/ui/Container.astro";
     <section id="testimonials" class="border-t border-ink/10">
       <Container class="py-24 md:py-32 lg:py-40">
         <header class="max-w-2xl" data-reveal>
-          <p class="mb-5 text-sm font-medium text-brand-600">In their words</p>
+          <p class="mb-5 text-sm font-medium text-brand-600">{t.testimonials.eyebrow}</p>
 
           <h2 class="text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
-            Trusted by teams who use it every day.
+            {t.testimonials.title}
           </h2>
         </header>
 
@@ -34,7 +41,7 @@ import Container from "@/components/ui/Container.astro";
 
                   {testimonial.placeholder && (
                     <span class="rounded-full border border-dashed border-ink/25 px-2.5 py-1 text-xs font-medium text-ink/50">
-                      Placeholder · dev only
+                      {t.testimonials.placeholderBadge}
                     </span>
                   )}
                 </div>

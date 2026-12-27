@@ -1,8 +1,10 @@
 ---
 import * as Site from "@/config/site";
+import { getDictionary } from "@/i18n";
 
 import Container from "@/components/ui/Container.astro";
 
+const t = getDictionary(Astro.url);
 const year = new Date().getFullYear();
 ---
 
@@ -16,7 +18,7 @@ const year = new Date().getFullYear();
       href="#top"
       class="group inline-flex min-h-11 items-center gap-2 transition-colors duration-200 hover:text-ink"
     >
-      Back to top
+      {t.common.backToTop}
       <span
         class="transition-transform duration-200 group-hover:-translate-y-0.5"
         aria-hidden="true">↑</span
