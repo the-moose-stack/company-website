@@ -14,7 +14,7 @@ async function* walk(dir) {
   }
 }
 
-for (const file of ["index.html", "CNAME", "robots.txt", "favicon.png", "apple-touch-icon.png"]) {
+for (const file of ["index.html", "en/index.html", "nl/index.html", "404.html", "CNAME", "robots.txt", "favicon.png", "apple-touch-icon.png"]) {
   try {
     await access(join(DIST, file));
   } catch {
@@ -26,8 +26,6 @@ const cname = (await readFile(join(DIST, "CNAME"), "utf8").catch(() => "")).trim
 if (cname !== "themoosestack.com") errors.push(`Unexpected CNAME: "${cname}"`);
 
 const textFile = /\.(html|css|js|xml|txt|json|svg)$/;
-const ids = new Set();
-const hashLinks = [];
 
 for await (const file of walk(DIST)) {
   if (!textFile.test(file)) continue;
@@ -35,14 +33,20 @@ for await (const file of walk(DIST)) {
   for (const pattern of FORBIDDEN) {
     if (pattern.test(content)) errors.push(`Forbidden phrase ${pattern} in ${file}`);
   }
-  if (file.endsWith("index.html") && file === join(DIST, "index.html")) {
-    for (const m of content.matchAll(/\sid="([^"]+)"/g)) ids.add(m[1]);
-    for (const m of content.matchAll(/href="#([^"]+)"/g)) hashLinks.push(m[1]);
+  const lang = file === join(DIST, "en", "index.html") ? "en" : file === join(DIST, "nl", "index.html") ? "nl" : null;
+  if (lang) {
+    const ids = new Set([...content.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+    for (const m of content.matchAll(/href="#([^"]+)"/g)) {
+      if (!ids.has(m[1])) errors.push(`Broken in-page link in ${file}: #${m[1]}`);
+    }
+    if (!content.includes(`<html lang="${lang}"`)) errors.push(`Wrong html lang in ${file}`);
+    const canonical = `https://themoosestack.com/${lang}/`;
+    if (!content.includes(`rel="canonical" href="${canonical}"`)) errors.push(`Wrong canonical in ${file}`);
+    for (const alt of ["en", "nl", "x-default"]) {
+      const href = `https://themoosestack.com/${alt === "x-default" ? "en" : alt}/`;
+      if (!content.includes(`hreflang="${alt}" href="${href}"`)) errors.push(`Missing hreflang ${alt} in ${file}`);
+    }
   }
-}
-
-for (const target of new Set(hashLinks)) {
-  if (!ids.has(target)) errors.push(`Broken in-page link: #${target}`);
 }
 
 if (errors.length) {
