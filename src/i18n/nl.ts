@@ -27,7 +27,6 @@ export const nl: Dictionary = {
   },
   navigation: [
     { label: "Het Platform", href: "#platform" },
-    { label: "Zo werkt het", href: "#how-it-works" },
     { label: "Add-ons", href: "#add-ons" },
     { label: "Waarom wij", href: "#why" },
     { label: "Over ons", href: "#about" },
@@ -72,56 +71,30 @@ export const nl: Dictionary = {
     ],
   },
   platform: {
-    eyebrow: "Het Platform",
-    title: "Een fundament dat met u meegroeit",
+    title: "Het dataplatform",
     introText:
-      "De kern van ons aanbod is een modulair, Azure-native dataplatform. Het brengt uw data samen, maakt die klaar voor analyse en vormt de basis voor toekomstige koppelingen, automatisering en applicaties.",
-    features: [
-      {
-        title: "Azure-native infrastructuur",
-        description:
-          "Gebouwd op Microsoft Azure en ontworpen om aan te sluiten op de cloudomgeving en de beveiligingseisen van uw organisatie.",
-      },
-      {
-        title: "Gekoppelde databronnen",
-        description:
-          "Breng de afgesproken databronnen samen via betrouwbare en herhaalbare inlaadprocessen.",
-      },
-      {
-        title: "Data klaar voor analyse",
-        description:
-          "Gestructureerde, gemodelleerde en gevalideerde data die een consistente basis vormt voor rapportage en vervolgapplicaties.",
-      },
-      {
-        title: "Modulair ontworpen",
-        description:
-          "Begin met de mogelijkheden die u vandaag nodig hebt en breid uw platform uit naarmate uw organisatie zich ontwikkelt.",
-      },
+      "Wij richten een Azure-datawarehouse in, sluiten de overeengekomen databronnen aan en verzorgen de dataverwerking en het doorlopende beheer.",
+    diagramLabel: "Architectuurdiagram",
+    sourcesLabel: "Jouw databronnen",
+    warehouse: "Azure-datawarehouse",
+    core: "Basisplatform",
+    steps: [
+      { title: "Inladen", description: "Data verzamelen uit overeengekomen bronnen." },
+      { title: "Verwerken", description: "Data transformeren, valideren en modelleren." },
+      { title: "Beschikbaar stellen", description: "Gestructureerde datasets toegankelijk maken." },
     ],
-  },
-  howItWorks: {
-    eyebrow: "Zo werkt het",
-    title: "Van losse data naar gekoppelde mogelijkheden",
-    introText:
-      "Uw data stroomt naar een centraal platform, waar ze wordt gestructureerd en voorbereid voor de mensen, processen en applicaties die erop vertrouwen.",
-    sourcesLabel: "Databronnen",
-    outputsLabel: "Gekoppelde mogelijkheden",
-    solution: "The Moose Stack",
-    warehouse: "Dataplatform",
-    warehouseNote: "Integratie · Transformatie · Modellering · Kwaliteit",
-    legendText:
-      "Doorgetrokken onderdelen zijn inbegrepen in het platform. Onderdelen met een streeplijn zijn optionele add-ons. Aanvullende koppelingen en mogelijkheden kunnen worden toegevoegd naarmate uw wensen veranderen.",
-    sources: [
-      { label: "Bedrijfssystemen" },
-      { label: "Operationele data" },
-      { label: "Externe databronnen" },
+    ongoing: [
+      { label: "Toegangsbeheer" },
+      { label: "Monitoring" },
+      { label: "Onderhoud" },
     ],
-    outputs: [
-      { label: "Data klaar voor analyse" },
-      { label: "Business intelligence", addOn: true },
-      { label: "Systeemautomatisering", addOn: true },
-      { label: "Maatwerkapplicaties", addOn: true },
-    ],
+    outputTitle: "Data klaar voor analyse",
+    outputText: "Beschikbaar voor geautoriseerde gebruikers en applicaties.",
+    extensionText:
+      "Het platform kan worden uitgebreid met aanvullende integraties, dashboards en applicaties.",
+    securityTitle: "Beveiliging en governance",
+    securityText:
+      "Het platform wordt ingericht op basis van de cloud- en beveiligingseisen van jouw organisatie, met gereguleerde toegang, controles op datakwaliteit en operationele monitoring.",
   },
   addOns: {
     eyebrow: "Add-ons",
@@ -173,18 +146,6 @@ export const nl: Dictionary = {
         description:
           "Onderhoudbaarheid, betrouwbaarheid en uitbreidbaarheid krijgen vanaf het begin aandacht, zodat uw platform kan blijven meegroeien met uw organisatie.",
       },
-    ],
-  },
-  security: {
-    eyebrow: "Beveiliging en governance",
-    title: "Uw data verdient een solide fundament",
-    bodyText:
-      "Beveiliging en governance zijn een integraal onderdeel van de manier waarop wij dataplatforms ontwerpen. Samen met u stemmen we de oplossing af op de eisen van uw organisatie, van toegangsbeheer en gegevensverwerking tot monitoring en operationeel toezicht.",
-    points: [
-      { label: "Azure-native infrastructuur" },
-      { label: "Beheerde toegang" },
-      { label: "Datakwaliteit en monitoring" },
-      { label: "Onderhoudbare dataprocessen" },
     ],
   },
   about: {

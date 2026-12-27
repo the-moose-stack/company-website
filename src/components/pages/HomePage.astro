@@ -5,10 +5,8 @@ import AboutSection from "@/components/sections/AboutSection.astro";
 import AddOnsSection from "@/components/sections/AddOnsSection.astro";
 import BenefitsSection from "@/components/sections/BenefitsSection.astro";
 import ContactSection from "@/components/sections/ContactSection.astro";
-import FeatureGridSection from "@/components/sections/FeatureGridSection.astro";
 import HeroSection from "@/components/sections/HeroSection.astro";
-import HowItWorksSection from "@/components/sections/HowItWorksSection.astro";
-import SecuritySection from "@/components/sections/SecuritySection.astro";
+import PlatformSection from "@/components/sections/PlatformSection.astro";
 import WhySection from "@/components/sections/WhySection.astro";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -19,11 +17,9 @@ const t = getDictionary(Astro.url);
 <BaseLayout>
   <HeroSection />
   <BenefitsSection id="benefits" {...t.benefits} />
-  <FeatureGridSection id="platform" {...t.platform} />
-  <HowItWorksSection />
+  <PlatformSection />
   <AddOnsSection />
   <WhySection />
-  <SecuritySection />
   <AboutSection />
   <ContactSection />
 </BaseLayout>

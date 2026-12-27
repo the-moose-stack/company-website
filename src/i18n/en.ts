@@ -44,7 +44,6 @@ export const en = {
   },
   navigation: [
     { label: "The Platform", href: "#platform" },
-    { label: "How it works", href: "#how-it-works" },
     { label: "Add-ons", href: "#add-ons" },
     { label: "Why us", href: "#why" },
     { label: "About us", href: "#about" },
@@ -89,56 +88,30 @@ export const en = {
     ] satisfies Feature[],
   },
   platform: {
-    eyebrow: "The Platform",
-    title: "A foundation built to grow with you",
+    title: "The data platform",
     introText:
-      "At the core of our offering is a modular, Azure-native data platform. It brings your data together, makes it ready for analysis and provides a foundation for future integrations, automation and applications.",
-    features: [
-      {
-        title: "Azure-native infrastructure",
-        description:
-          "Built on Microsoft Azure and designed to fit your organisation’s cloud environment and security requirements.",
-      },
-      {
-        title: "Connected data sources",
-        description:
-          "Bring your agreed data sources together through reliable and repeatable ingestion processes.",
-      },
-      {
-        title: "Analytics-ready data",
-        description:
-          "Structured, modelled and validated data that provides a consistent foundation for reporting and downstream applications.",
-      },
-      {
-        title: "Modular by design",
-        description:
-          "Start with the capabilities you need today and extend your platform as your organisation evolves.",
-      },
-    ] satisfies Feature[],
-  },
-  howItWorks: {
-    eyebrow: "How it works",
-    title: "From disconnected data to connected capabilities",
-    introText:
-      "Your data flows into a central platform, where it is structured and prepared for the people, processes and applications that depend on it.",
-    sourcesLabel: "Data sources",
-    outputsLabel: "Connected capabilities",
-    solution: "The Moose Stack",
-    warehouse: "Data Platform",
-    warehouseNote: "Integration · Transformation · Modelling · Quality",
-    legendText:
-      "Solid items are included in the platform. Dashed items are optional add-ons. Additional integrations and capabilities can be introduced as your requirements evolve.",
-    sources: [
-      { label: "Business systems" },
-      { label: "Operational data" },
-      { label: "External data sources" },
-    ] satisfies Node[],
-    outputs: [
-      { label: "Analytics-ready data" },
-      { label: "Business intelligence", addOn: true },
-      { label: "System automation", addOn: true },
-      { label: "Custom applications", addOn: true },
-    ] satisfies Node[],
+      "We deploy an Azure data warehouse, connect your agreed data sources and take care of the processing and ongoing management behind it.",
+    diagramLabel: "Architecture diagram",
+    sourcesLabel: "Your data sources",
+    warehouse: "Azure data warehouse",
+    core: "Core platform",
+    steps: [
+      { title: "Ingest", description: "Collect data from agreed sources." },
+      { title: "Prepare", description: "Transform, validate and model data." },
+      { title: "Deliver", description: "Make structured datasets available." },
+    ],
+    ongoing: [
+      { label: "Access management" },
+      { label: "Monitoring" },
+      { label: "Maintenance" },
+    ],
+    outputTitle: "Analytics-ready data",
+    outputText: "Available to authorised teams and tools.",
+    extensionText:
+      "Additional integrations, dashboards and applications can be built on top of the platform.",
+    securityTitle: "Security and governance",
+    securityText:
+      "The platform is configured around your organisation’s cloud and security requirements, with controlled access, data quality checks and operational monitoring.",
   },
   addOns: {
     eyebrow: "Add-ons",
@@ -191,18 +164,6 @@ export const en = {
           "Maintainability, reliability and extensibility are considered from the outset, so your platform can continue to evolve with your business.",
       },
     ] satisfies Feature[],
-  },
-  security: {
-    eyebrow: "Security & governance",
-    title: "Your data deserves a solid foundation",
-    bodyText:
-      "Security and governance are integral to the way we design data platforms. We work with you to align the solution with your organisation’s requirements, from access management and data processing to monitoring and operational oversight.",
-    points: [
-      { label: "Azure-native infrastructure" },
-      { label: "Controlled access" },
-      { label: "Data quality and monitoring" },
-      { label: "Maintainable data processes" },
-    ],
   },
   about: {
     eyebrow: "About us",
