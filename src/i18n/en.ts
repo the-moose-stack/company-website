@@ -69,30 +69,22 @@ export const en = {
     },
   },
   benefits: {
-    eyebrow: "Business benefits",
-    title: "Your data should work for you",
-    introText:
-      "When data is scattered across systems, spreadsheets and manual processes, getting a reliable picture of your business becomes unnecessarily difficult. We help bring that complexity under control.",
+    title: "Make more of the data you already have",
     features: [
       {
-        title: "Connected data",
+        title: "Get time back",
         description:
-          "Bring information from different systems together in one consistent and accessible foundation.",
+          "Spend less time exporting data and consolidating spreadsheets, and more time analysing results.",
       },
       {
-        title: "Less manual work",
+        title: "Trust your numbers",
         description:
-          "Reduce the time your teams spend exporting, combining and reconciling data.",
+          "Work with shared data and consistent definitions, so teams can make decisions based on the same numbers.",
       },
       {
-        title: "Reliable reporting",
+        title: "Unlock deeper insights",
         description:
-          "Work from a shared source of data instead of competing spreadsheets and inconsistent reports.",
-      },
-      {
-        title: "Room to grow",
-        description:
-          "Extend your data and analytics capabilities without introducing unnecessary complexity.",
+          "Analyse data across systems and over time to uncover patterns that are difficult to see in individual tools.",
       },
     ] satisfies Feature[],
   },

@@ -52,30 +52,22 @@ export const nl: Dictionary = {
     },
   },
   benefits: {
-    eyebrow: "Zakelijke voordelen",
-    title: "Laat uw data voor u werken",
-    introText:
-      "Wanneer data verspreid is over systemen, spreadsheets en handmatige processen, is een betrouwbaar beeld van uw organisatie onnodig moeilijk te krijgen. Wij helpen die complexiteit beheersbaar te maken.",
+    title: "Haal meer uit de data die je al hebt",
     features: [
       {
-        title: "Gekoppelde data",
+        title: "Bespaar tijd",
         description:
-          "Breng informatie uit verschillende systemen samen in één consistent en toegankelijk fundament.",
+          "Besteed minder tijd aan het exporteren van data en samenvoegen van spreadsheets, en meer tijd aan het analyseren van resultaten.",
       },
       {
-        title: "Minder handmatig werk",
+        title: "Vertrouw op je cijfers",
         description:
-          "Verminder de tijd die uw teams kwijt zijn aan het exporteren, combineren en afstemmen van data.",
+          "Werk met gedeelde data en consistente definities, zodat teams beslissingen kunnen nemen op basis van dezelfde cijfers.",
       },
       {
-        title: "Betrouwbare rapportage",
+        title: "Ontdek nieuwe verbanden",
         description:
-          "Werk vanuit één gedeelde databron in plaats van concurrerende spreadsheets en inconsistente rapporten.",
-      },
-      {
-        title: "Ruimte om te groeien",
-        description:
-          "Breid uw data- en analysemogelijkheden uit zonder onnodige complexiteit.",
+          "Analyseer data uit verschillende systemen en perioden om verbanden te ontdekken die binnen afzonderlijke systemen moeilijk zichtbaar zijn.",
       },
     ],
   },

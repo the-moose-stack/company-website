@@ -3,6 +3,7 @@ import { getDictionary } from "@/i18n";
 
 import AboutSection from "@/components/sections/AboutSection.astro";
 import AddOnsSection from "@/components/sections/AddOnsSection.astro";
+import BenefitsSection from "@/components/sections/BenefitsSection.astro";
 import ContactSection from "@/components/sections/ContactSection.astro";
 import FeatureGridSection from "@/components/sections/FeatureGridSection.astro";
 import HeroSection from "@/components/sections/HeroSection.astro";
@@ -17,11 +18,7 @@ const t = getDictionary(Astro.url);
 
 <BaseLayout>
   <HeroSection />
-  <FeatureGridSection
-    id="benefits"
-    bordered={false}
-    icons={["layers", "clock", "chart", "network"]}
-    {...t.benefits} />
+  <BenefitsSection id="benefits" {...t.benefits} />
   <FeatureGridSection id="platform" {...t.platform} />
   <HowItWorksSection />
   <AddOnsSection />
