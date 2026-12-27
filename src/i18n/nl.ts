@@ -135,10 +135,8 @@ export const nl: Dictionary = {
     ],
   },
   contact: {
-    title: "Laten we uw data beter laten werken",
+    title: "Laten we kennismaken",
     bodyText:
-      "Vertel ons over uw huidige situatie en de uitdagingen van uw team. Samen onderzoeken we waar een beter verbonden dataomgeving het verschil kan maken.",
-    closingText:
-      "Of u nu een duidelijk beeld hebt of uw opties nog aan het verkennen bent: we horen graag van u.",
+      "Vertel ons hoe je momenteel met data werkt en wat je graag zou willen verbeteren. Samen bekijken we of ons platform aansluit bij de behoeften van jouw organisatie.",
   },
 };

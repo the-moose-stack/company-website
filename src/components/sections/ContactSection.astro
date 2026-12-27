@@ -5,7 +5,7 @@ import { getDictionary } from "@/i18n";
 const t = getDictionary(Astro.url);
 ---
 
-<section id="contact" class="px-[var(--site-gutter)] py-16 md:py-24">
+<section id="contact" class="px-[var(--site-gutter)] py-12 md:py-16">
   <div
     class="relative mx-auto max-w-[1600px] overflow-hidden rounded-3xl bg-ink text-white"
     data-reveal
@@ -16,23 +16,20 @@ const t = getDictionary(Astro.url);
     >
     </div>
 
-    <div class="relative px-7 py-20 md:px-16 md:py-28 lg:px-24 lg:py-32">
+    <div class="relative px-7 py-14 md:px-16 md:py-20 lg:px-24 lg:py-24">
       <h2
-        class="max-w-3xl text-[clamp(2.5rem,5.5vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]"
+        class="max-w-3xl text-[clamp(2.5rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.04em]"
       >
         {t.contact.title}
       </h2>
 
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">
         {t.contact.bodyText}
-      </p>
-      <p class="mt-4 max-w-xl text-lg leading-relaxed text-white/75">
-        {t.contact.closingText}
       </p>
 
       <a
         href={`mailto:${Site.contact.email}`}
-        class="group mt-10 inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-7 text-[0.95rem] font-medium text-ink transition-colors duration-200 hover:bg-brand-300"
+        class="group mt-8 inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-7 text-[0.95rem] font-medium text-ink transition-colors duration-200 hover:bg-brand-300"
       >
         {Site.contact.email}
         <span

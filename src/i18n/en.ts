@@ -148,11 +148,9 @@ export const en = {
     ],
   },
   contact: {
-    title: "Let’s make your data work better",
+    title: "Let’s talk",
     bodyText:
-      "Tell us about your current setup and the challenges your team is facing. Together, we can explore where a more connected data environment could make a difference.",
-    closingText:
-      "Whether you have a clear vision or are simply exploring your options, we’d love to hear from you.",
+      "Tell us about your current setup and what you’d like to improve. Together, we can explore whether our platform is the right fit for your organisation.",
   },
 };
 
